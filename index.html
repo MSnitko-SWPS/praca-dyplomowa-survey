@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" /><meta name="MSRAI_Label_dbd012e0-e600-4c3e-83b7-7d3141c15efc_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8" /><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Badanie: styl komunikacji w e-mailach biznesowych</title>
   <style>
@@ -339,14 +339,13 @@
      ============================================================= */
   const WARMUP_EMAIL = {
     id: "warmup_01",
-    subject: "Przykład wstępny — Informacja o opóźnieniu",
+    subject: "Przykład wstępny — zaproszenie na spotkanie",
     body:
-`Cześć Marto,
-piszę w sprawie raportu kwartalnego, o którym rozmawialiśmy wczoraj.
-Niestety dane z działu finansów dotrą dopiero w piątek po południu, więc finalną wersję wyślę Ci w poniedziałek rano.
-Dam znać wcześniej, jeśli coś się zmieni.
+`Cześć,
+chciałbym zaprosić Cię na krótkie spotkanie w przyszłym tygodniu, aby omówić bieżący status projektu.
+Czy wtorek o 10:00 będzie odpowiedni?
 Pozdrawiam,
-Karol`
+Adam`
   };
 
   const EMAILS = [
@@ -355,18 +354,24 @@ Karol`
       subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
       body:
 `Cześć Michał,
-Pisze w sprawie rozliczenia premii za H1/2026, ponieważ tym razem będzie ona niższa niż pełna kwota. Wpłynęły na to dwa czynnik:
-Udział godzin projektowych. 
-    U Ciebie wyniósł on 67%, gdzie wymagany  próg dla Twojego stanowiska jest na poziomie 70%. Zdaję sobie sprawię, że w H1 dużo czasu i energii poświęciłeś na naukę i wdrażanie w projekty i to bardzo ważna inwestycja, która na pewno zaprocentuję w następnych okresach. 
-    Certyfikacja AB-102
-    Uzyskanie certyfikatu AB-102 było jednym z Twoich trzech celów indywidualnych. Na pierwsze podejście do egzaminu zapisałeś się dość późno i zabrakło czasu, abyś zaliczyć egzamin przed końcem H1. Poprawkę zaliczyłeś - czego szczerze gratuluję!, ale ponieważ wynik pozytywny, był już po zamknięciu H1, to nie może zostać uwzględniony w rozliczeniu celów i premii.
 
-Rozumiem, że przy tak dużym nakładzie pracy i zaangażowaniu, niższa premia może podcinać skrzydła, ale chcę żebyś wiedział, że osobiście jestem z Ciebie dumny.
-Jak wiesz, w zespole wszystkich rozliczamy według tych samych zasad, dlatego też nie możemy w Twoim przypadku robić wyjątków. Wiem, że tabelki i % nie oddają w pełni Twojego zaangażowania i ile wnosisz do projektów, ale są pewnymi wyznacznikami, których musimy się trzymać. Bardzo doceniam Twoją sumienność, szybki rozwój i to że nie odpuściłeś egzaminu. 
+otrzymałem wyniki Twojej ewaluacji za pierwsze półrocze. Niestety nie spełniłeś wymogów uprawniających do otrzymania pełnej premii za ten okres. Wpłynęły na to dwa czynnik:
+
+1. Udział godzin projektowych.
+U Ciebie wyniósł on 67%, gdzie wymagany  próg dla Twojego stanowiska jest na poziomie 70%. Nie jest to absolutnie zły wynik dlatego, że i tak wyrobienie takiej wartości na poziomie juniora to bardzo dobry prognostyk na kolejne miesiące.
+
+2. Certyfikacja AB-102
+Druga kwestia dotyczy celu osobistego związanego z egzaminem certyfikacyjnym AB-102. Nie udało się go zrealizować w wyznaczonym terminie. Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś. Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie. Niech to będzie lekcja pod tytułem ”jak nie zarządzać czasem”.
+
+Podsumowując, rezultat końcowy jest wynikiem procesu ewaluacji, którego zasady obowiązują nas wszystkich. Rozumiem, że przy tak dużym nakładzie pracy i zaangażowaniu, niższa premia może podcinać skrzydła, ale chcę żebyś wiedział, że osobiście jestem z Ciebie dumny. Dodając tutaj mój skromny komentarz powiem, nie rozpatruj proszę braku 100% premii w kategoriach porażki ani braku docenienia Twojego wkładu, jako junior dalej masz przed sobą sporo nauki i pracy.
+
 Spotkajmy się proszę w przyszłym tygodniu na 1:1, chciałbym z Tobą zaplanować H2 2026. Ze swojej strony, sprawdzę do jakich projektów mogę Cię włączyć, abyś bez problemu wyrobił wymagany próg 70%. Pomogę też z rozpisaniem Twoich celi z odpowiednim zapasem czasu. W mojej ocenie masz wszystko, czego potrzeba, żeby w H2 zgarnąć pełną pule premii.
+
 Daj znać, jaki termin w przyszłym tygodni Ci pasuje.
+
 Pozdrawiam,
-Marcin`
+Adam
+`
     },
     {
       id: "mail_02",
@@ -375,15 +380,20 @@ Marcin`
 `Cześć Michał,
 chciałbym przekazać Ci informację zwrotną dotyczącą podsumowania pierwszego półrocza, w tym decyzji o wysokości przyznanej premii.
 Niestety, Twoja premia za minione półrocze będzie niższa od pełnej kwoty. Wynika to z dwóch obszarów uwzględnianych w naszym procesie oceny.
+
 Pierwszym z nich jest poziom realizacji godzin projektowych dla klientów. W minionym półroczu osiągnąłeś wynik 67%, podczas gdy dla poziomu Junior obowiązujący próg wynosi 70%. Rozumiem, że na obecnym etapie sporo czasu i energii poświęcasz na naukę, zdobywanie doświadczenia i wdrażanie się w projekty. To naturalna część rozwoju zawodowego, szczególnie w pierwszym roku pracy. Jednocześnie musimy uwzględniać określone wskaźniki efektywności w rozliczeniu premiowym.
+
 Drugim elementem jest realizacja celów osobistych. Jednym z trzech wyznaczonych celów było uzyskanie certyfikatu branżowego AB-102 przed końcem okresu rozliczeniowego. Wiem, że ostatecznie udało Ci się zdać egzamin poprawkowy, co jest powodem do zadowolenia. Niestety, ze względu na zbyt późne zapisanie się na pierwszy termin, certyfikat został uzyskany już po zakończeniu półrocza i formalnie nie mógł zostać uwzględniony w obecnym rozliczeniu.
+
 Chcę podkreślić, że wysokość premii jest konsekwencją przyjętych wskaźników i formalnych kryteriów, a ten sam proces ewaluacji i zasady rozliczania obowiązują wszystkich członków zespołu. Nie jest to więc ocena Twojego zaangażowania ani przekreślenie postępów, które robisz.
 Zależy mi również, żebyś spojrzał na minione miesiące z szerszej perspektywy. Wiem, że włożyłeś dużo pracy w naukę i rozwijanie swoich kompetencji. Zdaję sobie sprawę, że nie zawsze wysiłek od razu przekłada się na wymierne rezultaty, ale zdobyta wiedza i doświadczenie są inwestycją, która będzie procentować w kolejnych projektach. Cieszy mnie, że mimo trudności doprowadziłeś temat certyfikacji do końca. To ważny krok naprzód.
+
 Chciałbym zaproponować nam spotkanie 1:1 w przyszłym tygodniu. Usiądźmy razem i spokojnie przeanalizujmy dotychczasową sytuację, a następnie ułóżmy konkretny plan działania na drugie półrocze. Zastanowimy się, jak lepiej zorganizować pracę projektową, zadbać o realizację celów osobistych i odpowiednio rozłożyć czas pomiędzy naukę a zadania dla klientów. Chciałbym, żebyśmy wspólnie wypracowali rozwiązania, które pomogą Ci osiągnąć wymagane wskaźniki i zdobyć pełną premię przy kolejnym rozliczeniu.
 Michał, pamiętaj, że jesteś na początku swojej drogi zawodowej i nie oczekujemy, że wszystko od razu będzie przychodziło Ci z łatwością. Liczy się systematyczny rozwój, wyciąganie wniosków i konsekwencja w działaniu. Masz już za sobą kilka ważnych kroków — teraz zadbajmy o to, żeby drugie półrocze przyniosło Ci również satysfakcjonujące rezultaty.
 Dzięki za dotychczasową pracę i zaangażowanie. Wierzę, że możemy dobrze wykorzystać kolejne miesiące!
 
 Pozdrawiam,
+
 Karol`
     },
     {
@@ -391,22 +401,35 @@ Karol`
       subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
       body:
 `Cześć Michał,
-Chciałbym przekazać Ci informację dotyczącą premii za pierwsze półrocze.
-Tym razem będzie ona niższa, niż zapewne oczekiwałeś. Wynika to z dwóch kwestii. Pierwsza to poziom godzin projektowych dla klientów – osiągnąłeś 67%, podczas gdy wymagany próg dla Twojego stanowiska wynosi 70%. Rozumiem, że sporo czasu poświęcasz obecnie na naukę i wdrażanie się w projekty. To naturalny etap rozwoju, jednak musimy też brać pod uwagę osiągane wskaźniki.
+
+Chciałbym przekazać Ci informację dotyczącą premii za pierwsze półrocze. Tym razem będzie ona niższa, niż zapewne oczekiwałeś. Wynika to z dwóch kwestii. 
+
+Pierwsza to poziom godzin projektowych dla klientów – osiągnąłeś 67%, podczas gdy wymagany próg dla Twojego stanowiska wynosi 70%. Rozumiem, że sporo czasu poświęcasz obecnie na naukę i wdrażanie się w projekty. To naturalny etap rozwoju, jednak musimy też brać pod uwagę osiągane wskaźniki.
 Druga kwestia dotyczy celu osobistego związanego z egzaminem certyfikacyjnym AB-102. Nie udało się go zrealizować w wyznaczonym terminie. Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś. Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie.
+
 Chcę podkreślić, że premia jest wyliczana na podstawie konkretnych wskaźników i terminów, według tych samych zasad dla wszystkich osób w zespole. Nie jest to więc ocena Twojego zaangażowania czy potencjału.
 Wiem, że włożyłeś w ostatnie miesiące sporo pracy i nauki, a brak przełożenia tego wysiłku na oczekiwany wynik finansowy może być frustrujący. Chciałbym jednak, żebyś nie traktował tego jako porażki. Niecały rok w zespole to wciąż początek drogi, a zdobyta wiedza i zdany egzamin to solidna podstawa do dalszego rozwoju. Doceniam Twoją sumienność i konsekwencję w nauce.
+
 Proponuję, żebyśmy spotkali się na 1:1 w przyszłym tygodniu. Wspólnie poukładamy plan pracy na drugie półrocze, ustalimy priorytety i zastanowimy się, jak lepiej rozłożyć akcenty między naukę a pracę projektową. Zależy mi, żebyś miał jasny plan i realną szansę na zdobycie pełnej premii przy kolejnym rozliczeniu.
 Głowa do góry, Michał. Masz już za sobą ważny etap wdrożenia i chciałbym, żebyś teraz mógł coraz wyraźniej zobaczyć efekty swojej pracy.
-Pozdrawiam
-Adam`
+
+Pozdrawiam,
+Kamil
+`
     }
   ];
 
   /* =============================================================
      KATALOGI / SŁOWNIKI
      ============================================================= */
-  /* Etykiety (8)*/
+  /* Etykiety (8) oparte na:
+     - Russell, Karpinska, Iyyer (2025), ACL — taksonomia wskazówek, którymi ludzie
+       rozpoznają tekst AI (słownictwo, budowa zdań, poprawność, formalność/ton,
+       klarowność, szablonowe wstępy i zakończenia),
+     - Dou i in. (2022), ACL — Scarecrow (redundancja),
+     - Jakesch, Hancock, Naaman (2023), PNAS — heurystyki „ludzkości” tekstu
+       (perspektywa 1. osoby, odniesienia osobiste).
+     Etykiety opisują CECHĘ tekstu; kierunek wrażenia zapisuje osobne pole „valence”. */
   const TAGS = [
     { v:"slownictwo",   l:"Słownictwo / dobór słów",               d:"Charakterystyczne, „modne” lub nadużywane słowa i zwroty — albo świeże, nieoczywiste." },
     { v:"schematycznosc", l:"Schematyczność / szablonowe zwroty",  d:"Gotowe formułki, powtarzalne konstrukcje zdań, typowe powitania i zakończenia — albo własne, nieszablonowe sformułowania." },
@@ -1322,6 +1345,7 @@ Adam`
       respondentId: state.respondentId,
       consent: state.consent ? 1 : 0,
       birthYearRange: state.demographics.birthYearRange,
+      ageRange: state.demographics.birthYearRange, // zgodność ze starszą wersją backendu
       experience: state.demographics.experience,
       jobLevel: state.demographics.jobLevel,
       aiFreqUse: state.aiExperience.freqUse,
