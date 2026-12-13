@@ -423,7 +423,8 @@ Kamil
  "Nie udało się go zrealizować w wyznaczonym terminie.",
  "Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś.",
  "Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie.",
- "Niech to będzie lekcja pod tytułem ”jak nie zarządzać czasem”.",
+ // Removed from the email copy; keep this slot to preserve later sentence IDs.
+ null,
  "Podsumowując, rezultat końcowy jest wynikiem procesu ewaluacji, którego zasady obowiązują nas wszystkich.",
  "Rozumiem, że przy tak dużym nakładzie pracy i zaangażowaniu, niższa premia może podcinać skrzydła, ale chcę żebyś wiedział, że osobiście jestem z Ciebie dumny.",
  "Dodając tutaj mój skromny komentarz powiem, nie rozpatruj proszę braku 100% premii w kategoriach porażki ani braku docenienia Twojego wkładu, jako junior dalej masz przed sobą sporo nauki i pracy.",
@@ -497,6 +498,7 @@ Kamil
  const byId = {};
  let cursor = 0;
  sentences.forEach((sText, idx) => {
+ if (sText === null) return;
  const start = mail.body.indexOf(sText, cursor);
  if (start === -1){
  throw new Error(`Nie znaleziono zdania #${idx + 1} w ${mail.id}`);
@@ -523,7 +525,7 @@ Kamil
  return { segments, byId };
  }
 
- const EXPECTED_BODY_LENGTHS = { mail_01: 1756, mail_02: 2885, mail_03: 1843 };
+ const EXPECTED_BODY_LENGTHS = { mail_01: 1693, mail_02: 2885, mail_03: 1843 };
  const EMAIL_SEGMENT_MAP = {};
  EMAILS.forEach(m => {
  if (m.body.length !== EXPECTED_BODY_LENGTHS[m.id]){
