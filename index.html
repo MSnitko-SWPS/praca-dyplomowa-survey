@@ -1,364 +1,345 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" /><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Badanie: styl komunikacji w e-mailach biznesowych</title>
-  <style>
-    :root{
-      --bg:#0b1220; --card:#101a2e; --muted:#93a4c7; --text:#eaf0ff;
-      --accent:#7c5cff; --accent2:#00d3a7; --danger:#ff5c7a; --line:#223255;
-      --hl: rgba(124,92,255,.25);
-      --hl-border: rgba(124,92,255,.65);
-      --shadow: 0 16px 40px rgba(0,0,0,.35);
-      --radius: 18px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
-      color-scheme: dark;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:var(--sans);
-      background: radial-gradient(1000px 600px at 20% 0%, rgba(124,92,255,.25), transparent 55%),
-      radial-gradient(900px 600px at 100% 20%, rgba(0,211,167,.18), transparent 50%),
-      var(--bg);
-      color:var(--text);
-      min-height:100vh;
-    }
-    .wrap{max-width:980px; margin:0 auto; padding:28px 18px 64px}
-    header{display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:18px}
-    h1{font-size:22px; margin:0 0 4px; letter-spacing:.2px}
-    h2{font-size:18px; margin:0 0 12px; letter-spacing:.2px}
-    h3{font-size:15px; margin:18px 0 8px; color:var(--text)}
-    .sub{color:var(--muted); margin:0; line-height:1.45; font-size:14px}
-    .pill{
-      font-size:12px; padding:6px 10px; border:1px solid var(--line); border-radius:999px;
-      color:var(--muted); background: rgba(255,255,255,.03); white-space:nowrap;
-    }
+ <meta charset="utf-8" /><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+ <meta name="viewport" content="width=device-width,initial-scale=1" />
+ <title>Badanie: styl komunikacji w e-mailach biznesowych</title>
+ <style>
+ :root{
+ --bg:#f6f8fb;
+ --card:#ffffff;
+ --muted:#4b5563;
+ --text:#111827;
+ --accent:#1d4ed8;
+ --accent-hover:#1e40af;
+ --accent-soft:#eff6ff;
+ --accent-fill:#dbeafe;
+ --danger:#b91c1c;
+ --danger-bg:#fef2f2;
+ --danger-border:#fca5a5;
+ --line:#d1d5db;
+ --shadow:0 2px 8px rgba(17,24,39,.06);
+ --radius:14px;
+ --sans:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+ color-scheme:light;
+ }
+ *{box-sizing:border-box}
+ html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+ body{
+ margin:0;
+ font-family:var(--sans);
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ }
+ .wrap{max-width:860px; margin:0 auto; padding:28px 18px 56px}
+ header{display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:16px}
+ h1{font-size:22px; margin:0 0 4px; letter-spacing:.1px}
+ h2{font-size:18px; margin:0 0 10px; letter-spacing:.1px}
+ h3{font-size:15px; margin:16px 0 8px; color:var(--text)}
+ .sub{color:var(--muted); margin:0; line-height:1.5; font-size:14px}
+ .pill{
+ font-size:12px; font-weight:600; padding:6px 12px;
+ border:1px solid var(--line); border-radius:999px;
+ color:var(--muted); background:var(--card); white-space:nowrap;
+ }
 
-    /* === Progress bar === */
-    .progress{
-      height:6px; background: rgba(255,255,255,.06); border-radius:999px;
-      overflow:hidden; margin-bottom:18px;
-    }
-    .progress > span{
-      display:block; height:100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transition: width .35s ease;
-    }
+ /* === Pasek postępu === */
+ .progress{
+ height:8px; background:#e5e7eb; border-radius:999px;
+ overflow:hidden; margin-bottom:18px;
+ }
+ .progress > span{
+ display:block; height:100%;
+ background:var(--accent);
+ transition:width .25s ease;
+ }
 
-    /* === Card === */
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
-      border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
-      overflow:hidden; margin-bottom:16px;
-    }
-    .card-h{padding:14px 16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px}
-    .card-h strong{font-size:13px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted)}
-    .card-b{padding:18px}
+ /* === Karta === */
+ .card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+ overflow:hidden;
+ margin-bottom:16px;
+ }
+ .card-h{
+ padding:13px 18px; border-bottom:1px solid var(--line);
+ display:flex; justify-content:space-between; align-items:center; gap:12px;
+ background:#f9fafb;
+ }
+ .card-h strong{font-size:13px; letter-spacing:.3px; text-transform:uppercase; color:var(--muted)}
+ .card-b{padding:20px}
+ .step-info{color:var(--muted); font-size:13px}
 
-    .row{display:flex; gap:10px; flex-wrap:wrap}
-    .grid2{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
-    .grid12{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px}
-    @media (max-width: 820px){ .grid2, .grid12{grid-template-columns:1fr} }
+ .row{display:flex; gap:10px; flex-wrap:wrap}
+ label{font-size:14px; color:var(--text); font-weight:500; display:block; margin:16px 0 6px}
+ .field-hint{font-size:13px; color:var(--muted); margin:6px 0 0; line-height:1.45}
 
-    label{font-size:13px; color:var(--muted); display:block; margin:14px 0 6px}
-    .field-hint{font-size:12px; color:var(--muted); margin:4px 0 0; line-height:1.4}
+ /* === Przyciski === */
+ button, label, .choice{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
+ .btn{
+ display:inline-flex; align-items:center; justify-content:center; gap:8px;
+ border:1px solid var(--line); background:var(--card);
+ color:var(--text); padding:11px 18px; border-radius:10px; cursor:pointer;
+ transition:background .15s ease, border-color .15s ease;
+ user-select:none; font-size:14px; font-weight:500; font-family:var(--sans);
+ }
+ .btn:hover{background:#f3f4f6; border-color:#9ca3af}
+ .btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+ .btn.primary{background:var(--accent); border-color:var(--accent); color:#ffffff}
+ .btn.primary:hover{background:var(--accent-hover); border-color:var(--accent-hover)}
+ .btn:disabled{opacity:.5; cursor:not-allowed}
 
-    input[type="text"], textarea, select{
-      width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line);
-      background: rgba(0,0,0,.28); color:var(--text); outline:none;
-      font-family:var(--sans); font-size:14px;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    input[type="text"]:focus, textarea:focus, select:focus{
-      border-color: rgba(124,92,255,.65);
-      background: rgba(0,0,0,.36);
-    }
-    /* === Spójny, czytelny select (poprawa kontrastu listy rozwijanej) === */
-    select{
-      appearance:none; -webkit-appearance:none; -moz-appearance:none;
-      background-image:
-        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
-        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
-      background-size: 6px 6px, 6px 6px;
-      background-repeat: no-repeat;
-      padding-right: 36px;
-      cursor:pointer;
-    }
-    select option{
-      background:#101a2e; color:var(--text);
-      padding:8px;
-    }
-    textarea{min-height:96px; resize:vertical; line-height:1.45}
-    input[type="range"]{width:100%; accent-color: var(--accent)}
+ .nav{display:flex; justify-content:space-between; gap:10px; margin-top:20px; flex-wrap:wrap}
 
-    /* === Buttons === */
-    .btn{
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      border:1px solid var(--line); background: rgba(255,255,255,.04);
-      color:var(--text); padding:11px 16px; border-radius:12px; cursor:pointer;
-      transition: transform .06s ease, background .2s ease, border-color .2s ease;
-      user-select:none; font-size:14px; font-family:var(--sans);
-    }
-    .btn:hover{background: rgba(255,255,255,.08); border-color: rgba(124,92,255,.6)}
-    .btn:active{transform: translateY(1px)}
-    .btn.primary{background: rgba(124,92,255,.22); border-color: rgba(124,92,255,.6); color:#fff}
-    .btn.primary:hover{background: rgba(124,92,255,.32)}
-    .btn.good{background: rgba(0,211,167,.16); border-color: rgba(0,211,167,.55)}
-    .btn.danger{background: rgba(255,92,122,.14); border-color: rgba(255,92,122,.5)}
-    .btn:disabled{opacity:.5; cursor:not-allowed}
+ /* === Kafle wyboru (radio / checkbox) === */
+ .choices{display:flex; flex-direction:column; gap:8px; margin-top:6px}
+ .choice{
+ position:relative;
+ display:flex; align-items:center; gap:10px;
+ padding:11px 14px; border:1px solid var(--line); border-radius:10px;
+ background:var(--card); cursor:pointer;
+ transition:background .15s ease, border-color .15s ease;
+ font-size:14px; font-weight:400; line-height:1.4; margin:0;
+ }
+ .choice:hover{background:#f9fafb; border-color:var(--accent)}
+ .choice input{accent-color:var(--accent); width:18px; height:18px; flex:0 0 18px; margin:0}
+ .choice:focus-within{outline:2px solid var(--accent); outline-offset:2px}
+ .choice.selected{background:var(--accent-soft); border-color:var(--accent); font-weight:500}
+ .choices.horiz{flex-direction:row; flex-wrap:wrap}
+ .choices.horiz .choice{flex:1 1 auto; min-width:120px}
 
-    .nav{display:flex; justify-content:space-between; gap:10px; margin-top:22px; flex-wrap:wrap}
+ /* === Skale Likerta i skala AI === */
+ .sr-input{
+ position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none;
+ }
+ .likert, .ai-scale{
+ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin:8px 0 6px;
+ }
+ .likert label, .ai-scale label{
+ position:relative;
+ display:flex; flex-direction:column; align-items:center; justify-content:center;
+ gap:4px; padding:10px 6px; border:1px solid var(--line); border-radius:10px;
+ background:var(--card); cursor:pointer; margin:0;
+ transition:background .15s ease, border-color .15s ease;
+ font-size:13px; font-weight:400; color:var(--text); text-align:center; line-height:1.3;
+ }
+ .ai-scale label{font-size:12px}
+ .likert label:hover, .ai-scale label:hover{background:#f9fafb; border-color:var(--accent)}
+ .likert label.focused, .ai-scale label.focused,
+ .likert label:focus-within, .ai-scale label:focus-within{
+ outline:2px solid var(--accent); outline-offset:2px;
+ }
+ .likert label.selected, .ai-scale label.selected{
+ background:var(--accent-soft); border-color:var(--accent); font-weight:600;
+ box-shadow:inset 0 0 0 1px var(--accent);
+ }
+ .likert .num{font-size:17px; font-weight:600}
+ .likert-anchors{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:4px}
 
-    /* === Choices (radio/checkbox tiles) === */
-    .choices{display:flex; flex-direction:column; gap:8px; margin-top:6px}
-    .choice{
-      display:flex; align-items:center; gap:10px;
-      padding:11px 14px; border:1px solid var(--line); border-radius:12px;
-      background: rgba(255,255,255,.03); cursor:pointer;
-      transition: background .15s ease, border-color .15s ease;
-      font-size:14px; line-height:1.35;
-    }
-    .choice:hover{background: rgba(255,255,255,.06); border-color: rgba(124,92,255,.45)}
-    .choice input{accent-color: var(--accent); width:18px; height:18px; flex:0 0 18px}
-    .choice.selected{background: rgba(124,92,255,.14); border-color: rgba(124,92,255,.6)}
-    .choices.horiz{flex-direction:row; flex-wrap:wrap}
-    .choices.horiz .choice{flex:1 1 auto; min-width:120px}
+ /* === Scenariusz i instrukcja zadania === */
+ .scenario-box{
+ padding:16px 18px; border:1px solid var(--line); border-left:4px solid var(--accent);
+ border-radius:10px; background:#f9fafb; font-size:15px; line-height:1.65; color:var(--text);
+ }
+ .task-prompt{
+ padding:14px 16px; border:1px solid var(--accent); border-radius:10px;
+ background:var(--accent-soft); margin-bottom:14px;
+ }
+ .task-prompt-step{
+ font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.3px;
+ color:var(--accent); margin:0 0 4px;
+ }
+ .task-prompt-q{font-size:16px; font-weight:600; margin:0; color:var(--text); line-height:1.4}
+ .task-instr{font-size:13px; color:var(--muted); margin:6px 0 0; line-height:1.45}
 
-    /* === Likert === */
-    .likert{
-      display:grid; grid-template-columns: repeat(5, 1fr); gap:6px; margin:8px 0 6px;
-    }
-    .likert label{
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      gap:6px; padding:10px 6px; border:1px solid var(--line); border-radius:12px;
-      background: rgba(255,255,255,.03); cursor:pointer; margin:0;
-      transition: background .15s ease, border-color .15s ease;
-      font-size:13px; color:var(--text);
-    }
-    .likert label:hover{background: rgba(255,255,255,.06); border-color: rgba(124,92,255,.45)}
-    .likert label.selected{background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.65)}
-    .likert input{display:none}
-    .likert .num{font-size:18px; font-weight:600}
-    .likert-anchors{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:4px}
+ /* === Treść e-maila i klikalne zdania === */
+ .email-subject{font-size:14px; color:var(--muted); margin:0 0 8px}
+ .email-subject b{color:var(--text); font-weight:600}
+ .email{
+ position:relative;
+ line-height:1.85; font-size:15px; padding:18px;
+ background:#f9fafb; border:1px solid var(--line);
+ border-radius:12px; white-space:pre-wrap;
+ }
+ .email.readonly{line-height:1.65}
 
-    /* === Email block === */
-    .email{
-      line-height:1.65; font-size:15px; padding:18px 18px;
-      background: rgba(0,0,0,.22); border:1px dashed rgba(147,164,199,.35);
-      border-radius:14px; white-space:pre-wrap;
-      user-select:text;
-    }
-    .email::selection{ background: var(--hl); }
-    .selection-box{
-      font-family:var(--mono); font-size:12px; color: rgba(234,240,255,.92);
-      background: rgba(124,92,255,.12); border:1px solid rgba(124,92,255,.4);
-      padding:10px 12px; border-radius:12px; margin-top:10px;
-    }
+ .sent{
+ position:relative;
+ display:inline;
+ margin:0; padding:2px 4px;
+ border-radius:5px;
+ border:1px solid transparent;
+ font-size:inherit; font-weight:400; color:var(--text);
+ cursor:pointer;
+ transition:background .12s ease, border-color .12s ease;
+ box-decoration-break:clone;
+ -webkit-box-decoration-break:clone;
+ }
+ .sent:hover{background:#eef2ff; border-color:#93c5fd}
+ .sent.focused, .sent:focus-within{
+ outline:2px solid var(--accent);
+ outline-offset:1px;
+ background:#eef2ff;
+ }
+ .sent-badge{
+ display:none;
+ font-size:12px; font-weight:700; line-height:1;
+ color:#ffffff; background:var(--accent);
+ padding:1px 5px; margin-right:4px; border-radius:4px;
+ vertical-align:baseline;
+ }
+ .sent.selected{
+ background:var(--accent-fill);
+ border-color:var(--accent);
+ font-weight:500;
+ }
+ .sent.selected .sent-badge{display:inline-block}
+ .sent.selected .sent-text{
+ text-decoration:underline;
+ text-decoration-thickness:2px;
+ text-underline-offset:3px;
+ }
 
-    /* === Adnotation list === */
-    .list{display:flex; flex-direction:column; gap:10px; margin-top:8px}
-    .item{
-      border:1px solid var(--line); border-radius:14px; padding:12px 14px;
-      background: rgba(255,255,255,.03);
-    }
-    .item-top{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap}
-    .badge{
-      font-size:11px; padding:4px 10px; border-radius:999px;
-      border:1px solid rgba(124,92,255,.45); background: rgba(124,92,255,.16); color: rgba(234,240,255,.95);
-      white-space:nowrap;
-    }
-    .badge.good{border-color:rgba(0,211,167,.5); background:rgba(0,211,167,.14)}
-    .meta{font-size:12px; color:var(--muted); margin-top:6px}
-    .quote{
-      margin:10px 0 0; padding:10px 12px;
-      border-left:3px solid rgba(124,92,255,.6);
-      background: rgba(124,92,255,.08);
-      border-radius:12px; white-space:pre-wrap; font-size:13px;
-    }
-    .empty{font-size:13px; color:var(--muted); padding:8px 0}
+ .none-wrap{margin-top:14px}
+ .none-choice{font-weight:500}
 
-    .hint{font-size:13px; color:var(--muted); line-height:1.5}
-    .danger-text{color: rgba(255,92,122,.95); font-size:13px}
-    .ok-text{color: rgba(0,211,167,.95); font-size:13px}
+ .blocks-grid{display:flex; flex-direction:column; gap:18px}
+ .section-rating{
+ background:#f9fafb;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:16px 18px;
+ }
+ .section-rating h3{margin-top:0; font-size:16px}
 
-    .consent-box{
-      max-height:240px; overflow:auto;
-      padding:14px 16px; border:1px solid var(--line); border-radius:12px;
-      background: rgba(0,0,0,.18); font-size:13px; line-height:1.55; color:var(--text);
-    }
-    .center{text-align:center}
-    .spinner{
-      display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.25);
-      border-top-color: var(--accent2); border-radius:50%; animation: spin .9s linear infinite;
-      vertical-align:middle; margin-right:8px;
-    }
-    @keyframes spin{ to { transform:rotate(360deg) } }
-    .screen-title-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px}
-    .step-info{color:var(--muted); font-size:13px}
+ /* === Podgląd maili w ostatnim pytaniu === */
+ .previews{display:flex; flex-direction:column; gap:8px; margin-top:18px}
+ .preview-item{
+ border:1px solid var(--line); border-radius:10px; background:#f9fafb; overflow:hidden;
+ }
+ .preview-item summary{
+ padding:11px 14px; cursor:pointer; font-size:14px; font-weight:500; color:var(--accent);
+ list-style:revert;
+ }
+ .preview-item summary:focus-visible{outline:2px solid var(--accent); outline-offset:-2px}
+ .preview-body{padding:0 14px 14px}
+ .preview-body .email{background:var(--card); font-size:14px}
 
-    .blocks-grid{display:flex; flex-direction:column; gap:22px}
+ /* === Zgoda i komunikaty === */
+ .consent-box{
+ max-height:260px; overflow:auto;
+ padding:14px 16px; border:1px solid var(--line); border-radius:10px;
+ background:#f9fafb; font-size:13px; line-height:1.55; color:var(--text);
+ }
+ .consent-box p{margin:0 0 10px}
+ .consent-box p:last-child{margin-bottom:0}
+ .consent-box a{color:var(--accent)}
 
-    /* === Sekcje: anotacje (silne) i ocena (subtelniejsze) === */
-    .section-annot{
-      background: rgba(124,92,255,.06);
-      border:1px solid rgba(124,92,255,.28);
-      border-radius:14px;
-      padding:14px 16px;
-    }
-    .section-rating{
-      background: rgba(255,255,255,.02);
-      border:1px solid var(--line);
-      border-radius:14px;
-      padding:14px 16px;
-    }
-    .section-annot h3, .section-rating h3{ margin-top:0 }
-    .section-rating h3{ color: var(--muted); font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:.4px }
+ .err-msg{
+ padding:11px 14px; border-radius:10px; font-size:13px;
+ background:var(--danger-bg); border:1px solid var(--danger-border);
+ color:var(--danger); margin-top:12px; display:none; font-weight:500;
+ }
+ .ok-msg{
+ padding:14px 16px; border-radius:10px; font-size:14px;
+ background:var(--accent-soft); border:1px solid var(--accent);
+ color:var(--text); margin-top:10px;
+ }
+ .dev-banner{
+ padding:8px 12px; border-radius:8px; font-size:12px; font-weight:600;
+ background:#fef3c7; border:1px solid #f59e0b; color:#92400e; margin-bottom:12px;
+ }
 
-    .nudge{
-      font-size:12px; color:var(--muted);
-      padding:8px 10px; border-radius:10px;
-      background: rgba(255,255,255,.03);
-      border:1px dashed var(--line);
-      margin:8px 0 4px;
-    }
-    .intensity-hint{
-      font-size:12px; color:var(--muted); line-height:1.5;
-      margin-top:6px;
-    }
-    .intensity-hint b{ color: var(--text); font-weight:600 }
+ .center{text-align:center}
+ .spinner{
+ display:inline-block; width:16px; height:16px; border:2px solid var(--line);
+ border-top-color:var(--accent); border-radius:50%; animation:spin .9s linear infinite;
+ vertical-align:middle; margin-right:8px;
+ }
+ @keyframes spin{to{transform:rotate(360deg)}}
 
-    .ai-scale{
-      display:grid; grid-template-columns: repeat(5, 1fr); gap:6px;
-    }
-    .ai-scale label{
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
-      padding:10px 6px; border:1px solid var(--line); border-radius:12px;
-      background: rgba(255,255,255,.03); cursor:pointer; margin:0;
-      font-size:12px; text-align:center; line-height:1.3; color:var(--text);
-      transition: background .15s ease, border-color .15s ease;
-    }
-    .ai-scale label:hover{background: rgba(255,255,255,.06); border-color: rgba(124,92,255,.45)}
-    .ai-scale label.selected{background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.65)}
-    .ai-scale input{display:none}
+ @media (hover:none){
+ .btn:hover{background:var(--card); border-color:var(--line)}
+ .btn.primary:hover{background:var(--accent); border-color:var(--accent)}
+ .choice:hover, .likert label:hover, .ai-scale label:hover{background:var(--card); border-color:var(--line)}
+ .choice.selected:hover, .likert label.selected:hover, .ai-scale label.selected:hover{
+ background:var(--accent-soft); border-color:var(--accent);
+ }
+ .sent:hover{background:transparent; border-color:transparent}
+ .sent.selected:hover{background:var(--accent-fill); border-color:var(--accent)}
+ }
 
-    .info-list{padding-left:20px; line-height:1.6; font-size:14px}
-    .info-list li{margin-bottom:6px}
-    .warmup-banner{
-      padding:10px 12px; border-radius:12px; font-size:13px;
-      background: rgba(0,211,167,.10); border:1px solid rgba(0,211,167,.35);
-      color:var(--text); margin-bottom:10px;
-    }
-    .err-msg{
-      padding:10px 12px; border-radius:12px; font-size:13px;
-      background: rgba(255,92,122,.10); border:1px solid rgba(255,92,122,.4);
-      color:#ffd0d8; margin-top:10px; display:none;
-    }
-    .ok-msg{
-      padding:14px 16px; border-radius:12px; font-size:14px;
-      background: rgba(0,211,167,.10); border:1px solid rgba(0,211,167,.4);
-      color:var(--text); margin-top:10px;
-    }
-    .email-subject{font-size:14px; color:var(--muted); margin:0 0 8px}
-    .email-subject b{color:var(--text); font-weight:600}
-
-    /* === Urządzenia dotykowe === */
-    html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
-    button, label, .choice{ -webkit-tap-highlight-color: transparent; touch-action: manipulation }
-    .email{ -webkit-user-select:text; -webkit-touch-callout:default }
-    @media (hover: none){
-      .btn:hover, .choice:hover, .likert label:hover, .ai-scale label:hover{
-        background: rgba(255,255,255,.04); border-color: var(--line);
-      }
-      .btn.primary:hover{background: rgba(124,92,255,.22); border-color: rgba(124,92,255,.6)}
-      .choice.selected:hover, .likert label.selected:hover, .ai-scale label.selected:hover{
-        background: rgba(124,92,255,.18); border-color: rgba(124,92,255,.65);
-      }
-    }
-
-    /* === Telefony === */
-    @media (max-width: 600px){
-      .wrap{ padding:16px 12px calc(40px + env(safe-area-inset-bottom)) }
-      header{ flex-direction:column; align-items:flex-start; gap:8px }
-      h1{ font-size:19px }
-      .card-b{ padding:14px }
-      .card-h{ padding:12px 14px }
-      .section-annot, .section-rating{ padding:12px }
-      /* 16px = brak automatycznego zoomu w iOS przy fokusie */
-      input[type="text"], textarea, select{ font-size:16px }
-      .email{ font-size:16px; padding:14px; line-height:1.7 }
-      .btn{ min-height:48px; font-size:15px }
-      .row .btn{ flex:1 1 100% }
-      .nav{
-        position:sticky; bottom:0; z-index:5;
-        margin:22px -12px 0; padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-        background: rgba(11,18,32,.94); border-top:1px solid var(--line);
-        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-        flex-wrap:nowrap;
-      }
-      .nav .btn{ flex:1 1 0; padding:11px 10px }
-      .choices.horiz .choice{ flex:1 1 calc(50% - 8px); min-width:0 }
-      .choice{ min-height:48px }
-      .likert{ gap:5px }
-      .likert label{ padding:12px 2px; min-height:52px }
-      .ai-scale{ grid-template-columns:1fr }
-      .ai-scale label{ flex-direction:row; min-height:46px; font-size:14px }
-      .likert-anchors{ font-size:11px }
-      input[type="range"]{ height:36px }
-      .item-top .btn{ min-height:40px; padding:8px 14px }
-    }
-  </style>
+ /* === Telefony (nawigacja w normalnym przepływie — nie zasłania treści ani kontrolek) === */
+ @media (max-width:600px){
+ .wrap{padding:16px 12px calc(36px + env(safe-area-inset-bottom))}
+ header{flex-direction:column; align-items:flex-start; gap:8px}
+ h1{font-size:19px}
+ .card-b{padding:14px}
+ .card-h{padding:12px 14px}
+ .section-rating{padding:14px}
+ .email{font-size:16px; padding:14px; line-height:1.9}
+ .btn{min-height:48px; font-size:15px}
+ .nav{margin-top:18px; flex-wrap:nowrap}
+ .nav .btn{flex:1 1 0; padding:11px 10px}
+ .choices.horiz .choice{flex:1 1 calc(50% - 8px); min-width:0}
+ .choice{min-height:48px; font-size:15px}
+ .likert{gap:5px}
+ .likert label{padding:12px 2px; min-height:52px}
+ .ai-scale{grid-template-columns:1fr}
+ .ai-scale label{flex-direction:row; min-height:46px; font-size:14px}
+ .likert-anchors{font-size:11px}
+ }
+ </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>Badanie: styl komunikacji w e-mailach biznesowych</h1>
-        <p class="sub">Czas wypełnienia: ok. 5–7 minut • Badanie anonimowe</p>
-      </div>
-      <div class="pill" id="stepPill">Krok 1 / 9</div>
-    </header>
+ <div class="wrap">
+ <div id="devBanner" class="dev-banner" style="display:none">
+ Tryb testowy (DEV) — odpowiedzi nie są wysyłane na produkcyjny adres Apps Script.
+ </div>
+ <header>
+ <div>
+ <h1>Badanie: styl komunikacji w e-mailach biznesowych</h1>
+ <p class="sub">Czas wypełnienia: ok. 5–7 minut • Badanie anonimowe</p>
+ </div>
+ <div class="pill" id="stepPill">Krok 1 / 8</div>
+ </header>
 
-    <div class="progress"><span id="progressBar" style="width:11%"></span></div>
+ <div class="progress"><span id="progressBar" style="width:7%"></span></div>
 
-    <main id="app"></main>
-  </div>
+ <main id="app"></main>
+ </div>
 
-  <script>
-  /* =============================================================
-     KONFIGURACJA — wklej URL Apps Script (Web App /exec)
-     ============================================================= */
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh4mMf7RQYnLE38ng14mC73OoSMyzXQJPxqYXoiM9BQr4wclj_0BbALgLP6rPph70R/exec";
-  // Tylko do testów lokalnych: true = symulacja wysyłki bez zapisu. NA PRODUKCJI ZAWSZE false.
-  const DEV_MODE = false;
+ <script>
+ /* =============================================================
+ KONFIGURACJA — produkcyjny URL Apps Script (Web App /exec)
+ ============================================================= */
+ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh4mMf7RQYnLE38ng14mC73OoSMyzXQJPxqYXoiM9BQr4wclj_0BbALgLP6rPph70R/exec";
+ // Tylko do testów lokalnych: true = symulacja wysyłki bez zapisu. NA PRODUKCJI ZAWSZE false.
+ // Lokalnie można też użyć parametru ?dev=1 (sukces) lub ?dev=err (symulacja błędu wysyłki).
+ const DEV_MODE = false;
+ const DEV_PARAM = new URLSearchParams(window.location.search).get("dev");
+ const IS_DEV = DEV_MODE || DEV_PARAM === "1" || DEV_PARAM === "err";
+ if (IS_DEV) document.getElementById("devBanner").style.display = "block";
 
-  /* =============================================================
-     TREŚĆ MAILI (3 + 1 warm-up). Edytuj dowolnie.
-     ============================================================= */
-  const WARMUP_EMAIL = {
-    id: "warmup_01",
-    subject: "Przykład wstępny — zaproszenie na spotkanie",
-    body:
-`Cześć,
-chciałbym zaprosić Cię na krótkie spotkanie w przyszłym tygodniu, aby omówić bieżący status projektu.
-Czy wtorek o 10:00 będzie odpowiedni?
-Pozdrawiam,
-Adam`
-  };
+ const INSTRUMENT_VERSION = "v4";
 
-  const EMAILS = [
-    {
-      id: "mail_01",
-      subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
-      body:
+ /* =============================================================
+ TREŚĆ TRZECH MAILI (zgodność znak po znaku z v3)
+ ============================================================= */
+ const EMAILS = [
+ {
+ id: "mail_01",
+ subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
+ body:
 `Cześć Michał,
 
 otrzymałem wyniki Twojej ewaluacji za pierwsze półrocze. Niestety nie spełniłeś wymogów uprawniających do otrzymania pełnej premii za ten okres. Wpłynęły na to dwa czynnik:
 
 1. Udział godzin projektowych.
-U Ciebie wyniósł on 67%, gdzie wymagany  próg dla Twojego stanowiska jest na poziomie 70%. Nie jest to absolutnie zły wynik dlatego, że i tak wyrobienie takiej wartości na poziomie juniora to bardzo dobry prognostyk na kolejne miesiące.
+U Ciebie wyniósł on 67%, gdzie wymagany próg dla Twojego stanowiska jest na poziomie 70%. Nie jest to absolutnie zły wynik dlatego, że i tak wyrobienie takiej wartości na poziomie juniora to bardzo dobry prognostyk na kolejne miesiące.
 
 2. Certyfikacja AB-102
 Druga kwestia dotyczy celu osobistego związanego z egzaminem certyfikacyjnym AB-102. Nie udało się go zrealizować w wyznaczonym terminie. Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś. Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie. Niech to będzie lekcja pod tytułem ”jak nie zarządzać czasem”.
@@ -372,11 +353,11 @@ Daj znać, jaki termin w przyszłym tygodni Ci pasuje.
 Pozdrawiam,
 Adam
 `
-    },
-    {
-      id: "mail_02",
-      subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
-      body:
+ },
+ {
+ id: "mail_02",
+ subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
+ body:
 `Cześć Michał,
 chciałbym przekazać Ci informację zwrotną dotyczącą podsumowania pierwszego półrocza, w tym decyzji o wysokości przyznanej premii.
 Niestety, Twoja premia za minione półrocze będzie niższa od pełnej kwoty. Wynika to z dwóch obszarów uwzględnianych w naszym procesie oceny.
@@ -395,11 +376,11 @@ Dzięki za dotychczasową pracę i zaangażowanie. Wierzę, że możemy dobrze w
 Pozdrawiam,
 
 Karol`
-    },
-    {
-      id: "mail_03",
-      subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
-      body:
+ },
+ {
+ id: "mail_03",
+ subject: "Podsumowanie pierwszego półrocza i plan na kolejne miesiące",
+ body:
 `Cześć Michał,
 
 Chciałbym przekazać Ci informację dotyczącą premii za pierwsze półrocze. Tym razem będzie ona niższa, niż zapewne oczekiwałeś. Wynika to z dwóch kwestii. 
@@ -416,1017 +397,1207 @@ Głowa do góry, Michał. Masz już za sobą ważny etap wdrożenia i chciałbym
 Pozdrawiam,
 Kamil
 `
-    }
-  ];
-
-  /* =============================================================
-     KATALOGI / SŁOWNIKI
-     ============================================================= */
-  /* Etykiety (8) oparte na:
-     - Russell, Karpinska, Iyyer (2025), ACL — taksonomia wskazówek, którymi ludzie
-       rozpoznają tekst AI (słownictwo, budowa zdań, poprawność, formalność/ton,
-       klarowność, szablonowe wstępy i zakończenia),
-     - Dou i in. (2022), ACL — Scarecrow (redundancja),
-     - Jakesch, Hancock, Naaman (2023), PNAS — heurystyki „ludzkości” tekstu
-       (perspektywa 1. osoby, odniesienia osobiste).
-     Etykiety opisują CECHĘ tekstu; kierunek wrażenia zapisuje osobne pole „valence”. */
-  const TAGS = [
-    { v:"slownictwo",   l:"Słownictwo / dobór słów",               d:"Charakterystyczne, „modne” lub nadużywane słowa i zwroty — albo świeże, nieoczywiste." },
-    { v:"schematycznosc", l:"Schematyczność / szablonowe zwroty",  d:"Gotowe formułki, powtarzalne konstrukcje zdań, typowe powitania i zakończenia — albo własne, nieszablonowe sformułowania." },
-    { v:"poprawnosc",   l:"Poprawność językowa / interpunkcja",    d:"Tekst „zbyt idealny” albo literówki, błędy, nietypowa interpunkcja." },
-    { v:"ton-rejestr",  l:"Ton i rejestr",                         d:"Formalny lub swobodny, neutralny lub emocjonalny, „korpo” lub potoczny." },
-    { v:"konkretnosc",  l:"Konkretność vs ogólnikowość",           d:"Ogólniki bez treści — albo konkrety: daty, liczby, nazwy, ustalenia." },
-    { v:"osobisty",     l:"Osobisty charakter / kontekst relacji", d:"Odniesienia do wspólnej historii, rozmowy, imion, perspektywa „ja” — albo ich brak." },
-    { v:"rozwleklosc",  l:"Powtórzenia / rozwlekłość",             d:"Ta sama myśl kilka razy, nadmiar słów, tłumaczenie oczywistości." },
-    { v:"inne",         l:"Inne (opisz w komentarzu)",             d:"Coś innego — krótko opisz w komentarzu." }
-  ];
-  const VALENCE = [
-    { v:"pozytywne", l:"Pozytywne" },
-    { v:"negatywne", l:"Negatywne" },
-    { v:"neutralne", l:"Neutralne / trudno powiedzieć" }
-  ];
-
-  // Przedziały roku urodzenia (granice zgodne z podziałem pokoleniowym Pew Research; milenialsi podzieleni na dwie grupy)
-  const BIRTH_YEAR_RANGES = ["1997–2008","1991–1996","1981–1990","1965–1980","1964 lub wcześniej"];
-  const EXPERIENCE   = ["0–2","3–5","6–10","10+"];
-  const JOB_LEVELS   = [
-    "Specjalista / wykonawca",
-    "Starszy specjalista",
-    "Manager / lider zespołu",
-    "Właściciel / freelancer",
-    "Inne"
-  ];
-  const AI_TASKS     = [
-    "Pisanie maili",
-    "Streszczenia / podsumowania",
-    "Tłumaczenia",
-    "Programowanie",
-    "Burza mózgów / pomysły",
-    "Edycja stylistyczna",
-    "Analiza danych",
-    "Inne",
-    "Nie używam AI"
-  ];
-  const LIKERT_5 = [
-    { v:1, l:"1" }, { v:2, l:"2" }, { v:3, l:"3" }, { v:4, l:"4" }, { v:5, l:"5" }
-  ];
-  const AI_LIKELIHOOD = [
-    { v:1, l:"zdecydowanie AI" },
-    { v:2, l:"raczej AI" },
-    { v:3, l:"trudno powiedzieć" },
-    { v:4, l:"raczej człowiek" },
-    { v:5, l:"zdecydowanie człowiek" }
-  ];
-
-  /* =============================================================
-     STAN GLOBALNY
-     ============================================================= */
-  function uuid(){
-    if (window.crypto && typeof crypto.randomUUID === "function") return 'r-' + crypto.randomUUID();
-    return 'r-' + Date.now().toString(36) + '-' +
-      Math.random().toString(36).slice(2,8) +
-      Math.random().toString(36).slice(2,6);
-  }
-  function shuffle(arr){
-    const a = arr.slice();
-    for (let i=a.length-1; i>0; i--){
-      const j = Math.floor(Math.random()*(i+1));
-      [a[i],a[j]] = [a[j],a[i]];
-    }
-    return a;
-  }
-
-  const state = {
-    respondentId: uuid(),
-    startedAt: new Date().toISOString(),
-    consent: false,
-    demographics: { birthYearRange:"", experience:"", jobLevel:"" },
-    aiExperience: { freqUse:null, tasks:[], knowledge:null, contactAi:null },
-    qualitative: "",
-    warmupAnnotations: [],
-    emails: shuffle(EMAILS).map((m, i) => ({
-      id: m.id,
-      subject: m.subject,
-      body: m.body,
-      position: i+1,
-      annotations: [],
-      ratings: {
-        naturalnosc:null, typowosc:null, wiarygodnosc:null,
-        relacyjnosc:null, ai_likelihood:null, pewnosc:null
-      }
-    })),
-    screen: 0, // index w SCREENS
-    _sendStatus: null, // null | "sending" | "ok" | "err"
-  };
-
-  /* =============================================================
-     ZAPIS POSTĘPU (telefony często przeładowują kartę po
-     przełączeniu aplikacji — nie tracimy odpowiedzi)
-     ============================================================= */
-  const STORAGE_KEY = "ai_vibe_state_v3";
-  function saveState(){
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-  }
-  function clearSavedState(){
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch(e){}
-  }
-  (function restoreState(){
-    try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (!saved || !saved.respondentId || !Array.isArray(saved.emails) || saved.emails.length !== EMAILS.length) return;
-      Object.assign(state, saved);
-      if (state._sendStatus === "sending") state._sendStatus = "err"; // przerwana wysyłka → pokaż „Spróbuj ponownie”
-    } catch(e){}
-  })();
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveState(); });
-  window.addEventListener("pagehide", saveState);
-
-  /* =============================================================
-     LISTA EKRANÓW (router)
-     ============================================================= */
-  const SCREENS = [
-    { id:"consent",   render: renderConsent,   title:"Świadoma zgoda" },
-    { id:"demo",      render: renderDemo,      title:"Podstawowe informacje" },
-    { id:"instr",     render: renderInstr,     title:"Instrukcja zadania" },
-    { id:"warmup",    render: renderWarmup,    title:"Warm-up (nieanalizowany)" },
-    { id:"email1",    render: renderEmail(0), title:"E-mail 1 z 3" },
-    { id:"email2",    render: renderEmail(1), title:"E-mail 2 z 3" },
-    { id:"email3",    render: renderEmail(2), title:"E-mail 3 z 3" },
-    { id:"ai",        render: renderAiExperience, title:"Doświadczenie z AI" },
-    { id:"qual",      render: renderQualitative,   title:"Pytanie otwarte" },
-    { id:"thanks",    render: renderThanks,        title:"Dziękujemy" }
-  ];
-
-  /* =============================================================
-     RENDER GŁÓWNY + NAWIGACJA
-     ============================================================= */
-  const app = document.getElementById("app");
-
-  function updateProgress(){
-    // Ekran "thanks" nie liczy się jako krok respondenta — tylko 9 aktywnych ekranów
-    const lastIdx = SCREENS.findIndex(s => s.id === "thanks");
-    const totalSteps = lastIdx; // 9
-    const stepPill = document.getElementById("stepPill");
-    const bar = document.getElementById("progressBar");
-    if (state.screen >= lastIdx){
-      bar.style.width = "100%";
-      stepPill.textContent = "Zakończone";
-    } else {
-      const cur = state.screen + 1;
-      const pct = Math.round((cur/totalSteps) * 100);
-      bar.style.width = pct + "%";
-      stepPill.textContent = `Krok ${cur} / ${totalSteps}`;
-    }
-  }
-
-  function showError(msg){
-    const e = document.getElementById("errBox");
-    if (!e) return;
-    e.textContent = msg;
-    e.style.display = "block";
-    e.scrollIntoView({ behavior:"smooth", block:"center" });
-  }
-  function clearError(){
-    const e = document.getElementById("errBox");
-    if (e) e.style.display = "none";
-  }
-
-  function nav({onBack, onNext, nextLabel="Dalej", backLabel="Wstecz", nextDisabled=false, hideBack=false}){
-    const wrap = document.createElement("div");
-    wrap.className = "nav";
-
-    const back = document.createElement("button");
-    back.className = "btn";
-    back.textContent = backLabel;
-    back.onclick = onBack;
-    if (hideBack) back.style.visibility = "hidden";
-
-    const next = document.createElement("button");
-    next.className = "btn primary";
-    next.textContent = nextLabel;
-    next.disabled = nextDisabled;
-    next.onclick = onNext;
-
-    wrap.appendChild(back);
-    wrap.appendChild(next);
-    return wrap;
-  }
-
-  function goTo(i){
-    state.screen = Math.max(0, Math.min(SCREENS.length-1, i));
-    render();
-  }
-  function next(){ goTo(state.screen + 1); }
-  function back(){ goTo(state.screen - 1); }
-
-  function render(){
-    if (state._sendStatus !== "ok") saveState();
-    app.innerHTML = "";
-    updateProgress();
-    const screen = SCREENS[state.screen];
-    screen.render(app);
-    window.scrollTo({ top:0, behavior:"smooth" });
-  }
-
-  /* =============================================================
-     EKRAN 1 — ZGODA
-     ============================================================= */
-  function renderConsent(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 1 — Świadoma zgoda</strong><span class="step-info">~30 s</span></div>
-      <div class="card-b">
-        <h2>Witaj!</h2>
-        <p class="sub" style="margin-bottom:14px">
-          Zapraszam Cię do udziału w badaniu dotyczącym stylu komunikacji w e-mailach biznesowych.
-          Badanie jest anonimowe i zajmie około 5–7 minut. Przed rozpoczęciem zapoznaj się z poniższymi informacjami.
-        </p>
-
-        <h3>Informacja o badaniu i świadoma zgoda</h3>
-        <div class="consent-box">
-          <p><strong>Kto prowadzi badanie:</strong> Maria Śnitko, Uniwersytet SWPS. Badanie jest realizowane w ramach pracy dyplomowej.</p>
-          <p><strong>Cel badania:</strong> poznanie, jak odbiorcy postrzegają styl e-maili biznesowych, w tym tekstów, które mogły powstać przy wsparciu narzędzi sztucznej inteligencji (AI).</p>
-          <p><strong>Przebieg:</strong> przeczytasz 3 krótkie e-maile (poprzedzone jednym przykładem treningowym), zaznaczysz fragmenty, które zwróciły Twoją uwagę, opiszesz je etykietą i ocenisz każdą wiadomość na kilku skalach. Na koniec odpowiesz na kilka pytań o swoje doświadczenie z AI oraz jedno pytanie otwarte.</p>
-          <p><strong>Czas trwania:</strong> około 5–7 minut.</p>
-          <p><strong>Jakie dane zbieramy:</strong> wyłącznie Twoje odpowiedzi w badaniu, przedział roku urodzenia, staż i poziom stanowiska, losowo nadany numer uczestnika oraz czas rozpoczęcia i zakończenia badania. <strong>Nie zbieramy</strong> imienia i nazwiska, adresu e-mail, adresu IP ani informacji o Twoim urządzeniu czy przeglądarce.</p>
-          <p><strong>Anonimowość i przechowywanie danych:</strong> odpowiedzi nie pozwalają ustalić Twojej tożsamości. Są przechowywane w zabezpieczonym arkuszu Google, do którego dostęp ma wyłącznie osoba prowadząca badanie. Wyniki zostaną wykorzystane wyłącznie w celach naukowych i będą prezentowane tylko w formie zbiorczej. Prosimy, nie wpisuj w polach tekstowych danych, które mogłyby Cię zidentyfikować.</p>
-          <p><strong>Dobrowolność:</strong> udział jest dobrowolny. Możesz zrezygnować w dowolnym momencie bez podawania przyczyny — wystarczy zamknąć stronę; wtedy żadne Twoje odpowiedzi nie zostaną zapisane. Ponieważ badanie jest anonimowe, po wysłaniu odpowiedzi nie będzie możliwe wskazanie i usunięcie Twoich danych.</p>
-          <p><strong>Ryzyko i korzyści:</strong> udział nie wiąże się z żadnym znanym ryzykiem ani dyskomfortem. Za udział nie przysługuje wynagrodzenie; Twoje odpowiedzi pomogą lepiej zrozumieć komunikację w pracy w dobie AI.</p>
-          <p><strong>Kontakt:</strong> w razie pytań dotyczących badania napisz na adres <a href="mailto:msnitko@st.swps.edu.pl" style="color:var(--accent2)">msnitko@st.swps.edu.pl</a>.</p>
-        </div>
-
-        <label class="choice" id="consentBox" style="margin-top:16px">
-          <input type="checkbox" id="consentChk" />
-          <span>Oświadczam, że mam ukończone 18 lat, zapoznałem/am się z powyższymi informacjami i dobrowolnie wyrażam zgodę na udział w badaniu.</span>
-        </label>
-
-        <div id="errBox" class="err-msg"></div>
-      </div>
-    `;
-    root.appendChild(card);
-
-    const chk = card.querySelector("#consentChk");
-    const choice = card.querySelector("#consentBox");
-    chk.checked = state.consent;
-    if (state.consent) choice.classList.add("selected");
-    chk.addEventListener("change", () => {
-      state.consent = chk.checked;
-      choice.classList.toggle("selected", chk.checked);
-      clearError();
-    });
-
-    root.appendChild(nav({
-      hideBack: true,
-      nextLabel: "Rozpocznij",
-      onNext: () => {
-        if (!state.consent){ showError("Aby kontynuować, potwierdź ukończenie 18 lat i zgodę na udział w badaniu."); return; }
-        next();
-      },
-      onBack: back
-    }));
-  }
-
-  /* =============================================================
-     EKRAN 2 — DEMOGRAFIA
-     ============================================================= */
-  function renderDemo(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 2 — Podstawowe informacje</strong><span class="step-info">~30 s</span></div>
-      <div class="card-b">
-        <h2>Powiedz nam coś o sobie</h2>
-        <p class="sub">Trzy krótkie pytania. Pomogą nam zinterpretować wyniki.</p>
-
-        <label>Rok urodzenia (przedział)</label>
-        <div class="choices horiz" id="ageGroup"></div>
-
-        <label>Doświadczenie zawodowe (lata)</label>
-        <div class="choices horiz" id="expGroup"></div>
-
-        <label>Poziom stanowiska</label>
-        <div class="choices horiz" id="jobGroup"></div>
-
-        <div id="errBox" class="err-msg"></div>
-      </div>
-    `;
-    root.appendChild(card);
-
-    buildRadioGroup(card.querySelector("#ageGroup"), "birthYear", BIRTH_YEAR_RANGES.map(v => ({v, l:v})), state.demographics.birthYearRange, v => { state.demographics.birthYearRange = v; clearError(); });
-    buildRadioGroup(card.querySelector("#expGroup"), "exp", EXPERIENCE.map(v => ({v, l:v})), state.demographics.experience, v => { state.demographics.experience = v; clearError(); });
-    buildRadioGroup(card.querySelector("#jobGroup"), "job", JOB_LEVELS.map(v => ({v, l:v})), state.demographics.jobLevel, v => { state.demographics.jobLevel = v; clearError(); });
-
-    root.appendChild(nav({
-      onBack: back,
-      onNext: () => {
-        const d = state.demographics;
-        if (!d.birthYearRange || !d.experience || !d.jobLevel){
-          showError("Wypełnij wszystkie trzy pytania, aby kontynuować."); return;
-        }
-        next();
-      }
-    }));
-  }
-
-  function buildRadioGroup(container, name, options, current, onChange){
-    container.innerHTML = "";
-    options.forEach(opt => {
-      const lab = document.createElement("label");
-      lab.className = "choice";
-      if (current === opt.v) lab.classList.add("selected");
-      lab.innerHTML = `<input type="radio" name="${name}" value="${opt.v}" ${current===opt.v?"checked":""}/> <span>${opt.l}</span>`;
-      lab.querySelector("input").addEventListener("change", () => {
-        container.querySelectorAll(".choice").forEach(c => c.classList.remove("selected"));
-        lab.classList.add("selected");
-        onChange(opt.v);
-      });
-      container.appendChild(lab);
-    });
-  }
-
-  /* =============================================================
-     EKRAN 3 — INSTRUKCJA
-     ============================================================= */
-  function renderInstr(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 3 — Instrukcja</strong><span class="step-info">~30 s</span></div>
-      <div class="card-b">
-        <h2>Jak będzie wyglądać badanie</h2>
-        <p class="sub" style="margin-bottom:12px">Za chwilę przeczytasz 3 krótkie e-maile biznesowe. Dla każdego z nich:</p>
-        <ol class="info-list">
-          <li><strong>Zaznacz</strong> fragmenty (myszą lub przytrzymując palec na tekście), które <strong>szczególnie przyciągają Twoją uwagę</strong> — pozytywnie lub negatywnie.</li>
-          <li><strong>Wybierz etykietę</strong> — czego dotyczy fragment — oraz określ, czy wrażenie jest <strong>pozytywne, negatywne czy neutralne</strong>, i jak jest silne (1–5).</li>
-          <li>Możesz dodać krótki <strong>komentarz</strong> (opcjonalnie).</li>
-          <li>Na końcu każdego maila ocenisz całość na kilku skalach.</li>
-        </ol>
-        <p class="hint" style="margin-top:10px">Nie ma „złych” ani „dobrych” odpowiedzi — interesują nas Twoje pierwsze, autentyczne wrażenia.</p>
-        <p class="hint" style="margin-top:14px">Najpierw zrobimy krótki <strong>warm-up</strong>, żeby oswoić Cię z interfejsem. Te dane nie są analizowane.</p>
-      </div>
-    `;
-    root.appendChild(card);
-    root.appendChild(nav({ onBack: back, onNext: next, nextLabel:"Rozumiem, przejdź dalej" }));
-  }
-
-  /* =============================================================
-     EKRAN 4 — WARM-UP
-     ============================================================= */
-  function renderWarmup(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 4 — Warm-up (nieanalizowany)</strong><span class="step-info">~40 s</span></div>
-      <div class="card-b">
-        <div class="warmup-banner">To krótka rozgrzewka — pomoże Ci oswoić się z interfejsem. Te zaznaczenia nie są analizowane.</div>
-
-        <div class="section-annot">
-          <h3 style="margin-top:0">Krok 1 — zaznacz fragmenty</h3>
-          <label>Treść e-maila — zaznacz fragment (myszą lub przytrzymując palec na tekście), wybierz etykietę i kliknij „Dodaj adnotację”</label>
-          <div class="email" id="warmupEmail" data-email-id="${WARMUP_EMAIL.id}">${escapeHtml(WARMUP_EMAIL.body)}</div>
-
-          <div id="selectionBoxW" class="selection-box" style="display:none"></div>
-
-          <label for="tagW">Etykieta — czego głównie dotyczy ten fragment?</label>
-          <select id="tagW"></select>
-          <p class="field-hint" id="tagHintW"></p>
-
-          <label for="valW">Wrażenie</label>
-          <select id="valW"></select>
-
-          <label for="intW">Intensywność wrażenia: <span id="intValW" class="badge">3</span></label>
-          <input id="intW" type="range" min="1" max="5" value="3" />
-          <p class="intensity-hint">
-            <b>1</b> – ledwo zauważalne &nbsp;·&nbsp; <b>3</b> – wyraźnie zauważalne &nbsp;·&nbsp; <b>5</b> – bardzo rzucające się w oczy
-          </p>
-
-          <label for="commW">Komentarz (opcjonalnie)</label>
-          <textarea id="commW" maxlength="200" placeholder="krótki komentarz…"></textarea>
-
-          <div class="row" style="margin-top:12px">
-            <button class="btn good" id="btnAddW">Dodaj adnotację</button>
-            <button class="btn" id="btnClearSelW">Wyczyść bieżące zaznaczenie</button>
-          </div>
-
-          <label style="margin-top:18px">Twoje adnotacje (warm-up)</label>
-          <div id="listW" class="list"></div>
-          <p id="emptyW" class="empty">Brak adnotacji — to ćwiczenie, możesz przejść dalej w dowolnej chwili.</p>
-        </div>
-      </div>
-    `;
-    root.appendChild(card);
-
-    fillTagSelect(card.querySelector("#tagW"));
-    fillValenceSelect(card.querySelector("#valW"));
-    setupEmailAnnotation({
-      emailEl: card.querySelector("#warmupEmail"),
-      clearBtn: card.querySelector("#btnClearSelW"),
-      addBtn: card.querySelector("#btnAddW"),
-      selectionBox: card.querySelector("#selectionBoxW"),
-      tagEl: card.querySelector("#tagW"),
-      tagHintEl: card.querySelector("#tagHintW"),
-      valenceEl: card.querySelector("#valW"),
-      intensityEl: card.querySelector("#intW"),
-      intensityValEl: card.querySelector("#intValW"),
-      commentEl: card.querySelector("#commW"),
-      listEl: card.querySelector("#listW"),
-      emptyEl: card.querySelector("#emptyW"),
-      annotations: state.warmupAnnotations,
-      emailId: WARMUP_EMAIL.id,
-      mailPosition: 0
-    });
-
-    root.appendChild(nav({ onBack: back, onNext: next, nextLabel:"Przejdź do głównej części badania" }));
-  }
-
-  /* =============================================================
-     EKRANY 5–7 — MAILE
-     ============================================================= */
-  function renderEmail(emailIdx){
-    return function(root){
-      const mail = state.emails[emailIdx];
-      const card = document.createElement("section");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-h">
-          <strong>E-mail ${mail.position} z 3</strong>
-          <span class="step-info">Ocena wiadomości</span>
-        </div>
-        <div class="card-b">
-          <div class="blocks-grid">
-            <div class="section-annot">
-              <h3 style="margin-top:0">Krok 1 — zaznacz fragmenty</h3>
-              <label>Treść e-maila — zaznacz fragment (myszą lub przytrzymując palec na tekście), wybierz etykietę i kliknij „Dodaj adnotację”</label>
-              <p class="email-subject">Temat: <b>${escapeHtml(mail.subject)}</b></p>
-              <div class="email" data-email-id="${mail.id}">${escapeHtml(mail.body)}</div>
-
-              <div class="selection-box sel-box" style="display:none"></div>
-
-              <label>Etykieta — czego głównie dotyczy ten fragment?</label>
-              <select class="tag-sel"></select>
-              <p class="field-hint tag-hint"></p>
-
-              <label>Wrażenie</label>
-              <select class="val-sel"></select>
-
-              <label>Intensywność wrażenia: <span class="badge int-val">3</span></label>
-              <input class="int-range" type="range" min="1" max="5" value="3" />
-              <p class="intensity-hint">
-                <b>1</b> – ledwo zauważalne &nbsp;·&nbsp; <b>3</b> – wyraźnie zauważalne &nbsp;·&nbsp; <b>5</b> – bardzo rzucające się w oczy
-              </p>
-
-              <label>Komentarz (opcjonalnie, do 200 znaków)</label>
-              <textarea class="comm" maxlength="200"></textarea>
-
-              <div class="row" style="margin-top:12px">
-                <button class="btn good btn-add">Dodaj adnotację</button>
-                <button class="btn btn-clear">Wyczyść bieżące zaznaczenie</button>
-              </div>
-
-              <p class="nudge">💡 Uczestnicy zazwyczaj zaznaczają <strong>2–4 fragmenty</strong> na maila. Nie musisz na siłę szukać więcej — interesują nas tylko te miejsca, które naprawdę zwróciły Twoją uwagę.</p>
-
-              <label style="margin-top:8px">Twoje adnotacje do tego e-maila</label>
-              <div class="list ann-list"></div>
-              <p class="empty empty-msg">Brak adnotacji — zaznacz fragment i kliknij „Dodaj adnotację”.</p>
-            </div>
-
-            <div class="section-rating">
-              <h3 style="margin-top:0">Krok 2 — krótka ocena wiadomości</h3>
-              <p class="sub" style="margin-bottom:6px">Oceń całość e-maila na kilku skalach.</p>
-
-              ${likertBlock("Naturalność", "Na ile język wydaje się naturalny i płynny?", "naturalnosc", "bardzo sztuczny", "bardzo naturalny")}
-              ${likertBlock("Typowość", "Na ile mail brzmi jak wiadomości, które otrzymujesz w pracy?", "typowosc", "zupełnie nietypowy", "bardzo typowy")}
-              ${likertBlock("Wiarygodność", "Na ile nadawca wydaje się wiedzieć, o czym pisze?", "wiarygodnosc", "zdecydowanie nie", "zdecydowanie tak")}
-              ${likertBlock("Relacyjność", "Na ile ta wiadomość zachęca do dalszej współpracy?", "relacyjnosc", "wcale nie zachęca", "bardzo zachęca")}
-
-              <label>Na ile uważasz, że tekst był współtworzony lub wspomagany przez AI?</label>
-              <div class="ai-scale ai-likelihood"></div>
-
-              ${likertBlock("Pewność oceny", "Jak bardzo jesteś pewny/a swojej oceny?", "pewnosc", "zgaduję", "bardzo pewny")}
-            </div>
-          </div>
-
-          <div id="errBox" class="err-msg"></div>
-        </div>
-      `;
-      root.appendChild(card);
-
-      // === Init UI dla bloku A (zaznaczanie) ===
-      fillTagSelect(card.querySelector(".tag-sel"));
-      fillValenceSelect(card.querySelector(".val-sel"));
-      setupEmailAnnotation({
-        emailEl: card.querySelector(".email"),
-        clearBtn: card.querySelector(".btn-clear"),
-        addBtn: card.querySelector(".btn-add"),
-        selectionBox: card.querySelector(".sel-box"),
-        tagEl: card.querySelector(".tag-sel"),
-        tagHintEl: card.querySelector(".tag-hint"),
-        valenceEl: card.querySelector(".val-sel"),
-        intensityEl: card.querySelector(".int-range"),
-        intensityValEl: card.querySelector(".int-val"),
-        commentEl: card.querySelector(".comm"),
-        listEl: card.querySelector(".ann-list"),
-        emptyEl: card.querySelector(".empty-msg"),
-        annotations: mail.annotations,
-        emailId: mail.id,
-        mailPosition: mail.position
-      });
-
-      // === Init UI dla bloku B (Likerty) ===
-      bindLikert(card, "naturalnosc", mail);
-      bindLikert(card, "typowosc",    mail);
-      bindLikert(card, "wiarygodnosc",mail);
-      bindLikert(card, "relacyjnosc", mail);
-      bindLikert(card, "pewnosc",     mail);
-      bindAiLikelihood(card.querySelector(".ai-likelihood"), mail);
-
-      root.appendChild(nav({
-        onBack: back,
-        onNext: () => {
-          const r = mail.ratings;
-          const missing = ["naturalnosc","typowosc","wiarygodnosc","relacyjnosc","ai_likelihood","pewnosc"].filter(k => r[k] == null);
-          if (missing.length){
-            showError("Aby przejść dalej, odpowiedz na wszystkie pytania oceny całościowej.");
-            return;
-          }
-          if (mail.annotations.length === 0){
-            const ok = window.confirm("Nie dodałeś/aś żadnej adnotacji do tego e-maila. To dopuszczalne — chcesz przejść dalej?");
-            if (!ok) return;
-          }
-          next();
-        }
-      }));
-    };
-  }
-
-  function likertBlock(title, question, key, leftLabel, rightLabel){
-    return `
-      <label style="margin-top:12px"><strong style="color:var(--text)">${title}.</strong> ${question}</label>
-      <div class="likert" data-key="${key}">
-        ${LIKERT_5.map(o => `
-          <label data-val="${o.v}"><input type="radio" name="${key}" value="${o.v}"/><span class="num">${o.l}</span></label>
-        `).join("")}
-      </div>
-      <div class="likert-anchors"><span>${leftLabel}</span><span>${rightLabel}</span></div>
-    `;
-  }
-
-  function bindLikert(card, key, mail){
-    const group = card.querySelector(`.likert[data-key="${key}"]`);
-    if (!group) return;
-    group.querySelectorAll("label").forEach(lab => {
-      const val = Number(lab.dataset.val);
-      if (mail.ratings[key] === val) lab.classList.add("selected");
-      lab.addEventListener("click", () => {
-        group.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
-        lab.classList.add("selected");
-        mail.ratings[key] = val;
-        clearError();
-      });
-    });
-  }
-
-  function bindAiLikelihood(container, mail){
-    container.innerHTML = "";
-    AI_LIKELIHOOD.forEach(o => {
-      const lab = document.createElement("label");
-      lab.innerHTML = `<input type="radio" name="ai_likelihood" value="${o.v}"/><span>${o.l}</span>`;
-      if (mail.ratings.ai_likelihood === o.v) lab.classList.add("selected");
-      lab.addEventListener("click", () => {
-        container.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
-        lab.classList.add("selected");
-        mail.ratings.ai_likelihood = o.v;
-        clearError();
-      });
-      container.appendChild(lab);
-    });
-  }
-
-  /* =============================================================
-     ZAZNACZANIE FRAGMENTÓW (wspólne dla warm-up i maili)
-     ============================================================= */
-  function fillTagSelect(sel){
-    sel.innerHTML = `<option value="" selected>— wybierz etykietę —</option>` +
-      TAGS.map(t => `<option value="${t.v}">${t.l}</option>`).join("");
-  }
-
-  function fillValenceSelect(sel){
-    sel.innerHTML = `<option value="" selected>— wybierz —</option>` +
-      VALENCE.map(x => `<option value="${x.v}">${x.l}</option>`).join("");
-  }
-
-  function setupEmailAnnotation(o){
-    const updateTagHint = () => {
-      const t = TAGS.find(t => t.v === o.tagEl.value);
-      o.tagHintEl.textContent = t ? t.d : "";
-    };
-    o.tagEl.addEventListener("change", updateTagHint);
-    let currentSelection = null;
-    const setBox = (msg) => {
-      if (!msg){
-        o.selectionBox.style.display = "none";
-        o.selectionBox.textContent = "";
-      } else {
-        o.selectionBox.style.display = "block";
-        o.selectionBox.textContent = msg;
-      }
-    };
-
-    o.intensityEl.addEventListener("input", () => {
-      o.intensityValEl.textContent = o.intensityEl.value;
-    });
-
-    // === Przechwycenie zaznaczenia (mysz, klawiatura, dotyk) ===
-    const tryCapture = () => {
-      if (!o.emailEl.isConnected) return;
-      const sel = window.getSelection();
-      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
-      const off = getOffsets(o.emailEl, sel.getRangeAt(0));
-      if (!off) return; // zaznaczenie poza treścią maila lub puste
-      currentSelection = off;
-      setBox(`Zaznaczono: „${off.text}”  (znaki ${off.start}–${off.end}). Wybierz etykietę i kliknij „Dodaj adnotację”.`);
-    };
-
-    // Mysz i klawiatura
-    o.emailEl.addEventListener("mouseup", () => setTimeout(tryCapture, 0));
-    o.emailEl.addEventListener("keyup", () => setTimeout(tryCapture, 0));
-    // Dotyk: na telefonach zaznaczenie zmienia się uchwytami już po touchend,
-    // dlatego nasłuchujemy selectionchange (z małym opóźnieniem).
-    let selTimer = null;
-    const onSelChange = () => {
-      if (!o.emailEl.isConnected){ document.removeEventListener("selectionchange", onSelChange); return; }
-      clearTimeout(selTimer);
-      selTimer = setTimeout(tryCapture, 200);
-    };
-    document.addEventListener("selectionchange", onSelChange);
-
-    o.clearBtn.addEventListener("click", () => {
-      currentSelection = null;
-      window.getSelection()?.removeAllRanges();
-      setBox("");
-    });
-
-    o.addBtn.addEventListener("click", () => {
-      // Spróbuj jeszcze raz — jeśli ktoś zaznaczył, ale event nie złapał (np. focus poszedł gdzieś indziej)
-      if (!currentSelection) tryCapture();
-      if (!currentSelection){
-        setBox("Najpierw zaznacz fragment w treści e-maila — przeciągnij myszą lub przytrzymaj palec na tekście.");
-        return;
-      }
-      if (!o.tagEl.value){
-        setBox(`Zaznaczono: „${currentSelection.text}”. Wybierz etykietę z listy, a potem kliknij „Dodaj adnotację”.`);
-        o.tagEl.focus();
-        return;
-      }
-      if (!o.valenceEl.value){
-        setBox(`Zaznaczono: „${currentSelection.text}”. Określ, czy wrażenie jest pozytywne, negatywne czy neutralne.`);
-        o.valenceEl.focus();
-        return;
-      }
-      const ann = {
-        respondentId: state.respondentId,
-        emailId: o.emailId,
-        mail_position: o.mailPosition,
-        tag: o.tagEl.value,
-        tagLabel: TAGS.find(t => t.v === o.tagEl.value)?.l || o.tagEl.value,
-        valence: o.valenceEl.value,
-        intensity: Number(o.intensityEl.value),
-        comment: (o.commentEl.value || "").trim().slice(0, 200),
-        text: currentSelection.text,
-        start: currentSelection.start,
-        end: currentSelection.end,
-        ts: new Date().toISOString()
-      };
-      o.annotations.push(ann);
-      currentSelection = null;
-      window.getSelection()?.removeAllRanges();
-      setBox("");
-      o.commentEl.value = "";
-      o.tagEl.value = "";
-      o.valenceEl.value = "";
-      updateTagHint();
-      o.intensityEl.value = 3;
-      o.intensityValEl.textContent = "3";
-      renderAnnotationList(o);
-    });
-
-    renderAnnotationList(o);
-  }
-
-  function renderAnnotationList(o){
-    o.listEl.innerHTML = "";
-    o.emptyEl.style.display = o.annotations.length ? "none" : "block";
-    o.annotations.forEach((a, idx) => {
-      const item = document.createElement("div");
-      item.className = "item";
-      const top = document.createElement("div");
-      top.className = "item-top";
-      const left = document.createElement("div");
-      left.innerHTML = `
-        <div>
-          <span class="badge">${escapeHtml(a.tagLabel || a.tag)}</span>
-          <span class="badge good">${escapeHtml((VALENCE.find(x => x.v === a.valence) || {}).l || "")} · ${a.intensity}/5</span>
-        </div>
-        <div class="meta">#${idx+1} • znaki ${a.start}–${a.end}</div>
-      `;
-      const del = document.createElement("button");
-      del.className = "btn danger";
-      del.textContent = "Usuń";
-      del.onclick = () => { o.annotations.splice(idx,1); renderAnnotationList(o); };
-      top.appendChild(left); top.appendChild(del);
-
-      const quote = document.createElement("div");
-      quote.className = "quote";
-      quote.textContent = a.text;
-
-      const c = document.createElement("div");
-      c.className = "meta";
-      c.textContent = a.comment ? `Komentarz: ${a.comment}` : "Komentarz: —";
-
-      item.appendChild(top); item.appendChild(quote); item.appendChild(c);
-      o.listEl.appendChild(item);
-    });
-  }
-
-  /* =============================================================
-     EKRAN 8 — DOŚWIADCZENIE Z AI
-     ============================================================= */
-  function renderAiExperience(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 8 — Doświadczenie z AI</strong><span class="step-info">~45 s</span></div>
-      <div class="card-b">
-        <h2>Twoje doświadczenie z AI</h2>
-
-        <label>1. Jak często korzystasz z AI do pisania tekstów?</label>
-        <div class="likert" data-key="freqUse">
-          ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" name="freqUse" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
-        </div>
-        <div class="likert-anchors"><span>nigdy</span><span>bardzo często</span></div>
-
-        <label>2. Do jakich zadań używasz AI? (zaznacz wszystkie pasujące)</label>
-        <div class="choices" id="aiTasks"></div>
-
-        <label>3. Jak oceniasz swoją znajomość AI?</label>
-        <div class="likert" data-key="knowledge">
-          ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" name="knowledge" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
-        </div>
-        <div class="likert-anchors"><span>brak</span><span>bardzo dobra</span></div>
-
-        <label>4. Jak często masz kontakt z tekstami, które mogą być wspomagane przez AI?</label>
-        <div class="likert" data-key="contactAi">
-          ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" name="contactAi" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
-        </div>
-        <div class="likert-anchors"><span>nigdy</span><span>bardzo często</span></div>
-
-        <div id="errBox" class="err-msg"></div>
-      </div>
-    `;
-    root.appendChild(card);
-
-    ["freqUse","knowledge","contactAi"].forEach(key => {
-      const group = card.querySelector(`.likert[data-key="${key}"]`);
-      group.querySelectorAll("label").forEach(lab => {
-        const val = Number(lab.dataset.val);
-        if (state.aiExperience[key] === val) lab.classList.add("selected");
-        lab.addEventListener("click", () => {
-          group.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
-          lab.classList.add("selected");
-          state.aiExperience[key] = val;
-          clearError();
-        });
-      });
-    });
-
-    const tasksWrap = card.querySelector("#aiTasks");
-    AI_TASKS.forEach(t => {
-      const lab = document.createElement("label");
-      lab.className = "choice";
-      const checked = state.aiExperience.tasks.includes(t);
-      if (checked) lab.classList.add("selected");
-      lab.innerHTML = `<input type="checkbox" value="${escapeAttr(t)}" ${checked?"checked":""}/><span>${t}</span>`;
-      lab.querySelector("input").addEventListener("change", e => {
-        const v = e.target.value;
-        if (e.target.checked){
-          if (!state.aiExperience.tasks.includes(v)) state.aiExperience.tasks.push(v);
-          lab.classList.add("selected");
-        } else {
-          state.aiExperience.tasks = state.aiExperience.tasks.filter(x => x !== v);
-          lab.classList.remove("selected");
-        }
-        clearError();
-      });
-      tasksWrap.appendChild(lab);
-    });
-
-    root.appendChild(nav({
-      onBack: back,
-      onNext: () => {
-        const a = state.aiExperience;
-        if (a.freqUse == null || a.knowledge == null || a.contactAi == null){
-          showError("Odpowiedz na pytania 1, 3 i 4. Pytanie 2 może pozostać puste."); return;
-        }
-        next();
-      }
-    }));
-  }
-
-  /* =============================================================
-     EKRAN 9 — PYTANIE OTWARTE
-     ============================================================= */
-  function renderQualitative(root){
-    const card = document.createElement("section");
-    card.className = "card";
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran 9 — Pytanie otwarte</strong><span class="step-info">~1 min</span></div>
-      <div class="card-b">
-        <h2>Ostatnie pytanie</h2>
-        <label>Gdybyś miał(a) odrzucić jeden z tych maili do klienta — który by to był i dlaczego?</label>
-        <textarea id="qual" maxlength="1500" placeholder="napisz kilka zdań…">${escapeHtml(state.qualitative)}</textarea>
-        <p class="field-hint">Możesz pominąć to pytanie i przejść dalej.</p>
-        <div id="errBox" class="err-msg"></div>
-      </div>
-    `;
-    root.appendChild(card);
-
-    const ta = card.querySelector("#qual");
-    ta.addEventListener("input", () => { state.qualitative = ta.value; });
-
-    root.appendChild(nav({
-      onBack: back,
-      onNext: () => { submitAndFinish(); },
-      nextLabel: "Zakończ i wyślij"
-    }));
-  }
-
-  /* =============================================================
-     EKRAN 10 — DZIĘKUJEMY (po wysyłce)
-     ============================================================= */
-  function renderThanks(root){
-    const st = state._sendStatus;
-    const card = document.createElement("section");
-    card.className = "card";
-    let inner;
-    if (st === "ok"){
-      inner = `
-        <h2 style="margin-top:8px">Dziękujemy za udział! 🎉</h2>
-        <div class="ok-msg">Twoje odpowiedzi zostały zapisane. Możesz zamknąć tę kartę przeglądarki.</div>`;
-    } else if (st === "err"){
-      inner = `
-        <h2 style="margin-top:8px">Prawie gotowe…</h2>
-        <div class="err-msg" style="display:block">Nie udało się zapisać odpowiedzi (np. brak internetu). Twoje odpowiedzi są zachowane na tym urządzeniu — sprawdź połączenie i spróbuj ponownie. Nie zamykaj tej karty.</div>
-        <div class="row" style="justify-content:center; margin-top:14px">
-          <button class="btn primary" id="btnRetry">Spróbuj ponownie wysłać</button>
-        </div>`;
-    } else {
-      inner = `
-        <h2 style="margin-top:8px">Zapisywanie odpowiedzi…</h2>
-        <p class="sub"><span class="spinner"></span> Proszę nie zamykać tej karty.</p>`;
-    }
-    card.innerHTML = `
-      <div class="card-h"><strong>Ekran finalny</strong><span class="step-info">koniec</span></div>
-      <div class="card-b center">${inner}</div>`;
-    root.appendChild(card);
-    const retry = card.querySelector("#btnRetry");
-    if (retry) retry.onclick = () => submitAndFinish();
-  }
-
-  /* =============================================================
-     WYSYŁKA — jeden batch payload do Apps Script
-     ============================================================= */
-  let sending = false;
-  async function submitAndFinish(){
-    if (sending || state._sendStatus === "ok") return; // ochrona przed podwójnym wysłaniem
-    sending = true;
-
-    const payload = buildPayload();
-    state.screen = SCREENS.findIndex(s => s.id === "thanks");
-    state._sendStatus = "sending";
-    render();
-
-    try {
-      if (DEV_MODE){
-        console.warn("DEV_MODE — payload NIE został wysłany:", payload);
-        await new Promise(r => setTimeout(r, 600));
-      } else {
-        if (!SCRIPT_URL) throw new Error("Brak SCRIPT_URL — konfiguracja niekompletna");
-        const body = new URLSearchParams();
-        body.append("payload", JSON.stringify(payload));
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 30000);
-        let res;
-        try {
-          res = await fetch(SCRIPT_URL, { method:"POST", body, redirect:"follow", signal: ctrl.signal });
-        } finally { clearTimeout(timer); }
-        // Apps Script zawsze zwraca HTTP 200 — o sukcesie decyduje pole ok w odpowiedzi
-        const json = await res.json().catch(() => null);
-        if (!res.ok || !json || json.ok !== true){
-          throw new Error((json && json.error) || ("HTTP " + res.status));
-        }
-      }
-      state._sendStatus = "ok";
-      clearSavedState();
-    } catch (e){
-      console.error("Błąd zapisu:", e);
-      state._sendStatus = "err";
-    } finally {
-      sending = false;
-    }
-    render();
-  }
-
-  function buildPayload(){
-    const completedAt = new Date().toISOString();
-    const respondent = {
-      respondentId: state.respondentId,
-      consent: state.consent ? 1 : 0,
-      birthYearRange: state.demographics.birthYearRange,
-      ageRange: state.demographics.birthYearRange, // zgodność ze starszą wersją backendu
-      experience: state.demographics.experience,
-      jobLevel: state.demographics.jobLevel,
-      aiFreqUse: state.aiExperience.freqUse,
-      aiTasks: state.aiExperience.tasks.join("; "),
-      aiKnowledge: state.aiExperience.knowledge,
-      aiContact: state.aiExperience.contactAi,
-      qualitative: state.qualitative,
-      startedAt: state.startedAt,
-      completedAt,
-      // kolejność maili w danej sesji:
-      emailOrder: state.emails.map(e => `${e.position}:${e.id}`).join(",")
-    };
-
-    const annotations = [];
-    state.emails.forEach(mail => {
-      mail.annotations.forEach(a => {
-        annotations.push({
-          respondentId: state.respondentId,
-          emailId: mail.id,
-          mail_position: mail.position,
-          tag: a.tag,
-          tagLabel: a.tagLabel || "",
-          valence: a.valence || "",
-          intensity: a.intensity,
-          start: a.start,
-          end: a.end,
-          text: a.text,
-          comment: a.comment,
-          ts: a.ts
-        });
-      });
-    });
-
-    const ratings = state.emails.map(mail => ({
-      respondentId: state.respondentId,
-      emailId: mail.id,
-      mail_position: mail.position,
-      naturalnosc: mail.ratings.naturalnosc,
-      typowosc: mail.ratings.typowosc,
-      wiarygodnosc: mail.ratings.wiarygodnosc,
-      relacyjnosc: mail.ratings.relacyjnosc,
-      ai_likelihood: mail.ratings.ai_likelihood,
-      pewnosc: mail.ratings.pewnosc,
-      ts: completedAt
-    }));
-
-    return {
-      meta: { study: "AI_vibe_full", schema: "v3", sentAt: completedAt },
-      respondent,
-      annotations,
-      ratings
-    };
-  }
-
-  /* =============================================================
-     UTILS
-     ============================================================= */
-  function escapeHtml(s){
-    return String(s)
-      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
-      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-  }
-  function escapeAttr(s){ return escapeHtml(s); }
-
-  // Pozycje znaków liczone względem CAŁEGO tekstu maila (odporne na
-  // potrójne kliknięcie, zaznaczenie do końca akapitu i spacje na brzegach).
-  function getOffsets(root, range){
-    if (!root.contains(range.startContainer) || !root.contains(range.endContainer)) return null;
-    const pre = document.createRange();
-    pre.selectNodeContents(root);
-    pre.setEnd(range.startContainer, range.startOffset);
-    const raw = range.toString();
-    const text = raw.trim();
-    if (!text) return null;
-    const lead = raw.length - raw.replace(/^\s+/, "").length;
-    const start = pre.toString().length + lead;
-    return { text, start, end: start + text.length };
-  }
-
-  /* === START === */
-  render();
-  </script>
+ }
+ ];
+
+ /* =============================================================
+ RĘCZNIE ZWERYFIKOWANY PODZIAŁ NA ZDANIA
+ - Temat, powitanie ("Cześć Michał,") oraz podpis ("Pozdrawiam, ...")
+   nie są traktowane jako zdania do oceny.
+ - Numerowane nagłówki ("1. Udział...", "2. Certyfikacja AB-102")
+   stanowią osobne, niepodzielone jednostki.
+ - Przy starcie wyliczane i weryfikowane są dokładne start/end
+   względem oryginalnego mail.body (body.slice(start, end) === text).
+ ============================================================= */
+ const EMAIL_SENTENCES = {
+ mail_01: [
+ "otrzymałem wyniki Twojej ewaluacji za pierwsze półrocze.",
+ "Niestety nie spełniłeś wymogów uprawniających do otrzymania pełnej premii za ten okres.",
+ "Wpłynęły na to dwa czynnik:",
+ "1. Udział godzin projektowych.",
+ "U Ciebie wyniósł on 67%, gdzie wymagany próg dla Twojego stanowiska jest na poziomie 70%.",
+ "Nie jest to absolutnie zły wynik dlatego, że i tak wyrobienie takiej wartości na poziomie juniora to bardzo dobry prognostyk na kolejne miesiące.",
+ "2. Certyfikacja AB-102",
+ "Druga kwestia dotyczy celu osobistego związanego z egzaminem certyfikacyjnym AB-102.",
+ "Nie udało się go zrealizować w wyznaczonym terminie.",
+ "Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś.",
+ "Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie.",
+ "Niech to będzie lekcja pod tytułem ”jak nie zarządzać czasem”.",
+ "Podsumowując, rezultat końcowy jest wynikiem procesu ewaluacji, którego zasady obowiązują nas wszystkich.",
+ "Rozumiem, że przy tak dużym nakładzie pracy i zaangażowaniu, niższa premia może podcinać skrzydła, ale chcę żebyś wiedział, że osobiście jestem z Ciebie dumny.",
+ "Dodając tutaj mój skromny komentarz powiem, nie rozpatruj proszę braku 100% premii w kategoriach porażki ani braku docenienia Twojego wkładu, jako junior dalej masz przed sobą sporo nauki i pracy.",
+ "Spotkajmy się proszę w przyszłym tygodniu na 1:1, chciałbym z Tobą zaplanować H2 2026.",
+ "Ze swojej strony, sprawdzę do jakich projektów mogę Cię włączyć, abyś bez problemu wyrobił wymagany próg 70%.",
+ "Pomogę też z rozpisaniem Twoich celi z odpowiednim zapasem czasu.",
+ "W mojej ocenie masz wszystko, czego potrzeba, żeby w H2 zgarnąć pełną pule premii.",
+ "Daj znać, jaki termin w przyszłym tygodni Ci pasuje."
+ ],
+ mail_02: [
+ "chciałbym przekazać Ci informację zwrotną dotyczącą podsumowania pierwszego półrocza, w tym decyzji o wysokości przyznanej premii.",
+ "Niestety, Twoja premia za minione półrocze będzie niższa od pełnej kwoty.",
+ "Wynika to z dwóch obszarów uwzględnianych w naszym procesie oceny.",
+ "Pierwszym z nich jest poziom realizacji godzin projektowych dla klientów.",
+ "W minionym półroczu osiągnąłeś wynik 67%, podczas gdy dla poziomu Junior obowiązujący próg wynosi 70%.",
+ "Rozumiem, że na obecnym etapie sporo czasu i energii poświęcasz na naukę, zdobywanie doświadczenia i wdrażanie się w projekty.",
+ "To naturalna część rozwoju zawodowego, szczególnie w pierwszym roku pracy.",
+ "Jednocześnie musimy uwzględniać określone wskaźniki efektywności w rozliczeniu premiowym.",
+ "Drugim elementem jest realizacja celów osobistych.",
+ "Jednym z trzech wyznaczonych celów było uzyskanie certyfikatu branżowego AB-102 przed końcem okresu rozliczeniowego.",
+ "Wiem, że ostatecznie udało Ci się zdać egzamin poprawkowy, co jest powodem do zadowolenia.",
+ "Niestety, ze względu na zbyt późne zapisanie się na pierwszy termin, certyfikat został uzyskany już po zakończeniu półrocza i formalnie nie mógł zostać uwzględniony w obecnym rozliczeniu.",
+ "Chcę podkreślić, że wysokość premii jest konsekwencją przyjętych wskaźników i formalnych kryteriów, a ten sam proces ewaluacji i zasady rozliczania obowiązują wszystkich członków zespołu.",
+ "Nie jest to więc ocena Twojego zaangażowania ani przekreślenie postępów, które robisz.",
+ "Zależy mi również, żebyś spojrzał na minione miesiące z szerszej perspektywy.",
+ "Wiem, że włożyłeś dużo pracy w naukę i rozwijanie swoich kompetencji.",
+ "Zdaję sobie sprawę, że nie zawsze wysiłek od razu przekłada się na wymierne rezultaty, ale zdobyta wiedza i doświadczenie są inwestycją, która będzie procentować w kolejnych projektach.",
+ "Cieszy mnie, że mimo trudności doprowadziłeś temat certyfikacji do końca.",
+ "To ważny krok naprzód.",
+ "Chciałbym zaproponować nam spotkanie 1:1 w przyszłym tygodniu.",
+ "Usiądźmy razem i spokojnie przeanalizujmy dotychczasową sytuację, a następnie ułóżmy konkretny plan działania na drugie półrocze.",
+ "Zastanowimy się, jak lepiej zorganizować pracę projektową, zadbać o realizację celów osobistych i odpowiednio rozłożyć czas pomiędzy naukę a zadania dla klientów.",
+ "Chciałbym, żebyśmy wspólnie wypracowali rozwiązania, które pomogą Ci osiągnąć wymagane wskaźniki i zdobyć pełną premię przy kolejnym rozliczeniu.",
+ "Michał, pamiętaj, że jesteś na początku swojej drogi zawodowej i nie oczekujemy, że wszystko od razu będzie przychodziło Ci z łatwością.",
+ "Liczy się systematyczny rozwój, wyciąganie wniosków i konsekwencja w działaniu.",
+ "Masz już za sobą kilka ważnych kroków — teraz zadbajmy o to, żeby drugie półrocze przyniosło Ci również satysfakcjonujące rezultaty.",
+ "Dzięki za dotychczasową pracę i zaangażowanie.",
+ "Wierzę, że możemy dobrze wykorzystać kolejne miesiące!"
+ ],
+ mail_03: [
+ "Chciałbym przekazać Ci informację dotyczącą premii za pierwsze półrocze.",
+ "Tym razem będzie ona niższa, niż zapewne oczekiwałeś.",
+ "Wynika to z dwóch kwestii.",
+ "Pierwsza to poziom godzin projektowych dla klientów – osiągnąłeś 67%, podczas gdy wymagany próg dla Twojego stanowiska wynosi 70%.",
+ "Rozumiem, że sporo czasu poświęcasz obecnie na naukę i wdrażanie się w projekty.",
+ "To naturalny etap rozwoju, jednak musimy też brać pod uwagę osiągane wskaźniki.",
+ "Druga kwestia dotyczy celu osobistego związanego z egzaminem certyfikacyjnym AB-102.",
+ "Nie udało się go zrealizować w wyznaczonym terminie.",
+ "Wiem, że ostatecznie zdałeś egzamin, i doceniam, że nie odpuściłeś.",
+ "Niestety, stało się to już po zakończeniu okresu rozliczeniowego, dlatego nie mogę uwzględnić tego wyniku w obecnej ocenie.",
+ "Chcę podkreślić, że premia jest wyliczana na podstawie konkretnych wskaźników i terminów, według tych samych zasad dla wszystkich osób w zespole.",
+ "Nie jest to więc ocena Twojego zaangażowania czy potencjału.",
+ "Wiem, że włożyłeś w ostatnie miesiące sporo pracy i nauki, a brak przełożenia tego wysiłku na oczekiwany wynik finansowy może być frustrujący.",
+ "Chciałbym jednak, żebyś nie traktował tego jako porażki.",
+ "Niecały rok w zespole to wciąż początek drogi, a zdobyta wiedza i zdany egzamin to solidna podstawa do dalszego rozwoju.",
+ "Doceniam Twoją sumienność i konsekwencję w nauce.",
+ "Proponuję, żebyśmy spotkali się na 1:1 w przyszłym tygodniu.",
+ "Wspólnie poukładamy plan pracy na drugie półrocze, ustalimy priorytety i zastanowimy się, jak lepiej rozłożyć akcenty między naukę a pracę projektową.",
+ "Zależy mi, żebyś miał jasny plan i realną szansę na zdobycie pełnej premii przy kolejnym rozliczeniu.",
+ "Głowa do góry, Michał.",
+ "Masz już za sobą ważny etap wdrożenia i chciałbym, żebyś teraz mógł coraz wyraźniej zobaczyć efekty swojej pracy."
+ ]
+ };
+
+ function buildEmailSegments(mail){
+ const sentences = EMAIL_SENTENCES[mail.id];
+ if (!Array.isArray(sentences) || !sentences.length){
+ throw new Error("Brak definicji zdań dla " + mail.id);
+ }
+ const segments = [];
+ const byId = {};
+ let cursor = 0;
+ sentences.forEach((sText, idx) => {
+ const start = mail.body.indexOf(sText, cursor);
+ if (start === -1){
+ throw new Error(`Nie znaleziono zdania #${idx + 1} w ${mail.id}`);
+ }
+ if (start > cursor){
+ segments.push({ type: "text", text: mail.body.slice(cursor, start) });
+ }
+ const end = start + sText.length;
+ if (mail.body.slice(start, end) !== sText){
+ throw new Error(`Niezgodność body.slice(start, end) w ${mail.id}`);
+ }
+ const sentenceId = `${mail.id}_s${String(idx + 1).padStart(2, "0")}`;
+ const meta = { type: "sentence", sentenceId, order: idx + 1, start, end, text: sText };
+ segments.push(meta);
+ byId[sentenceId] = meta;
+ cursor = end;
+ });
+ if (cursor < mail.body.length){
+ segments.push({ type: "text", text: mail.body.slice(cursor) });
+ }
+ if (segments.map(s => s.text).join("") !== mail.body){
+ throw new Error("Rekonstrukcja treści nie zgadza się z body dla " + mail.id);
+ }
+ return { segments, byId };
+ }
+
+ const EXPECTED_BODY_LENGTHS = { mail_01: 1756, mail_02: 2885, mail_03: 1843 };
+ const EMAIL_SEGMENT_MAP = {};
+ EMAILS.forEach(m => {
+ if (m.body.length !== EXPECTED_BODY_LENGTHS[m.id]){
+ console.warn(`Niezgodna długość bodźca ${m.id}: oczekiwano ${EXPECTED_BODY_LENGTHS[m.id]}, otrzymano ${m.body.length}`);
+ }
+ EMAIL_SEGMENT_MAP[m.id] = buildEmailSegments(m);
+ });
+
+ /* =============================================================
+ SŁOWNIKI SKAL I DEMOGRAFII
+ ============================================================= */
+ const BIRTH_YEAR_RANGES = ["1997–2008","1991–1996","1981–1990","1965–1980","1964 lub wcześniej"];
+ const EXPERIENCE = ["0–2","3–5","6–10","11–15","16–20","ponad 20"];
+ const JOB_LEVELS = [
+ "Specjalista / wykonawca",
+ "Starszy specjalista",
+ "Manager / lider zespołu",
+ "Właściciel / freelancer",
+ "Inne"
+ ];
+ const AI_TASKS = [
+ "Pisanie maili",
+ "Streszczenia / podsumowania",
+ "Tłumaczenia",
+ "Programowanie",
+ "Burza mózgów / pomysły",
+ "Edycja stylistyczna",
+ "Analiza danych",
+ "Inne",
+ "Nie używam AI"
+ ];
+ const LIKERT_5 = [
+ { v:1, l:"1" }, { v:2, l:"2" }, { v:3, l:"3" }, { v:4, l:"4" }, { v:5, l:"5" }
+ ];
+ const AI_LIKELIHOOD = [
+ { v:1, l:"zdecydowanie AI" },
+ { v:2, l:"raczej AI" },
+ { v:3, l:"trudno powiedzieć" },
+ { v:4, l:"raczej człowiek" },
+ { v:5, l:"zdecydowanie człowiek" }
+ ];
+ const EMAIL_STEPS = [
+ { key: "negatywne", question: "Zaznacz zdania, które odebrał(a)byś negatywnie." },
+ { key: "pozytywne", question: "Zaznacz zdania, które odebrał(a)byś pozytywnie." }
+ ];
+
+ /* =============================================================
+ STAN GLOBALNY
+ ============================================================= */
+ function uuid(){
+ if (window.crypto && typeof crypto.randomUUID === "function") return "r-" + crypto.randomUUID();
+ return "r-" + Date.now().toString(36) + "-" +
+ Math.random().toString(36).slice(2,8) +
+ Math.random().toString(36).slice(2,6);
+ }
+ function shuffle(arr){
+ const a = arr.slice();
+ for (let i = a.length - 1; i > 0; i--){
+ const j = Math.floor(Math.random() * (i + 1));
+ [a[i], a[j]] = [a[j], a[i]];
+ }
+ return a;
+ }
+ function makeEmailState(m, i){
+ return {
+ id: m.id,
+ subject: m.subject,
+ body: m.body,
+ position: i + 1,
+ substep: 0, // 0 = negatywne, 1 = pozytywne, 2 = skale oceny
+ steps: {
+ negatywne: { sentenceIds: [], none: false, ts: "" },
+ pozytywne: { sentenceIds: [], none: false, ts: "" }
+ },
+ ratings: {
+ naturalnosc: null, typowosc: null, wiarygodnosc: null,
+ relacyjnosc: null, ai_likelihood: null, pewnosc: null
+ }
+ };
+ }
+
+ const state = {
+ version: INSTRUMENT_VERSION,
+ respondentId: uuid(),
+ startedAt: new Date().toISOString(),
+ consent: false,
+ demographics: { birthYearRange: "", experience: "", jobLevel: "" },
+ aiExperience: { freqUse: null, tasks: [], knowledge: null, contactAi: null },
+ rejectedEmailId: "", // "" = pominięto, "none" = nie odrzucił(a)bym żadnego, albo stałe ID maila ("mail_01".."mail_03")
+ emails: shuffle(EMAILS).map(makeEmailState),
+ screen: 0,
+ _sendStatus: null
+ };
+
+ /* =============================================================
+ ZAPIS POSTĘPU (osobny klucz v4 — nie wczytuje danych pilotażu v3)
+ ============================================================= */
+ const STORAGE_KEY = "ai_vibe_state_v4";
+ function saveState(){
+ if (state._sendStatus === "ok") return;
+ try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+ }
+ function clearSavedState(){
+ try { sessionStorage.removeItem(STORAGE_KEY); } catch(e){}
+ }
+ (function restoreState(){
+ try {
+ const raw = sessionStorage.getItem(STORAGE_KEY);
+ if (!raw) return;
+ const saved = JSON.parse(raw);
+ if (!saved || saved.version !== INSTRUMENT_VERSION || !saved.respondentId) return;
+ if (!Array.isArray(saved.emails) || saved.emails.length !== EMAILS.length) return;
+
+ const canonicalById = {};
+ EMAILS.forEach(m => { canonicalById[m.id] = m; });
+ const seen = {};
+ const restoredEmails = [];
+ for (let i = 0; i < saved.emails.length; i++){
+ const sm = saved.emails[i];
+ if (!sm || !canonicalById[sm.id] || seen[sm.id]) return;
+ seen[sm.id] = true;
+ const base = makeEmailState(canonicalById[sm.id], i);
+ base.substep = [0, 1, 2].includes(sm.substep) ? sm.substep : 0;
+ ["negatywne", "pozytywne"].forEach(dir => {
+ const st = sm.steps && sm.steps[dir];
+ if (st){
+ const validMap = EMAIL_SEGMENT_MAP[base.id].byId;
+ const ids = Array.isArray(st.sentenceIds)
+ ? st.sentenceIds.filter((id, idx, arr) => Boolean(validMap[id]) && arr.indexOf(id) === idx)
+ : [];
+ ids.sort((a, b) => validMap[a].order - validMap[b].order);
+ base.steps[dir] = {
+ sentenceIds: ids,
+ none: ids.length === 0 && st.none === true,
+ ts: typeof st.ts === "string" ? st.ts : ""
+ };
+ }
+ });
+ if (sm.ratings && typeof sm.ratings === "object"){
+ Object.keys(base.ratings).forEach(k => {
+ const v = sm.ratings[k];
+ base.ratings[k] = (Number.isInteger(v) && v >= 1 && v <= 5) ? v : null;
+ });
+ }
+ restoredEmails.push(base);
+ }
+
+ state.respondentId = String(saved.respondentId);
+ state.startedAt = typeof saved.startedAt === "string" ? saved.startedAt : state.startedAt;
+ state.consent = Boolean(saved.consent);
+ if (saved.demographics && typeof saved.demographics === "object"){
+ state.demographics.birthYearRange = BIRTH_YEAR_RANGES.includes(saved.demographics.birthYearRange) ? saved.demographics.birthYearRange : "";
+ state.demographics.experience = EXPERIENCE.includes(saved.demographics.experience) ? saved.demographics.experience : "";
+ state.demographics.jobLevel = JOB_LEVELS.includes(saved.demographics.jobLevel) ? saved.demographics.jobLevel : "";
+ }
+ if (saved.aiExperience && typeof saved.aiExperience === "object"){
+ ["freqUse", "knowledge", "contactAi"].forEach(k => {
+ const v = saved.aiExperience[k];
+ state.aiExperience[k] = (Number.isInteger(v) && v >= 1 && v <= 5) ? v : null;
+ });
+ state.aiExperience.tasks = Array.isArray(saved.aiExperience.tasks)
+ ? saved.aiExperience.tasks.filter(t => AI_TASKS.includes(t))
+ : [];
+ }
+ const allowedRejected = ["", "none", "mail_01", "mail_02", "mail_03"];
+ state.rejectedEmailId = allowedRejected.includes(saved.rejectedEmailId) ? saved.rejectedEmailId : "";
+ state.emails = restoredEmails;
+ state.screen = Number.isInteger(saved.screen) ? saved.screen : 0;
+ state._sendStatus = saved._sendStatus === "sending" ? "err" : (saved._sendStatus || null);
+ } catch(e){}
+ })();
+ document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveState(); });
+ window.addEventListener("pagehide", saveState);
+
+ /* =============================================================
+ LISTA EKRANÓW (8 aktywnych kroków + ekran podziękowania)
+ ============================================================= */
+ const SCREENS = [
+ { id: "consent", render: renderConsent, title: "Świadoma zgoda" },
+ { id: "demo", render: renderDemo, title: "Podstawowe informacje" },
+ { id: "intro", render: renderIntro, title: "Wprowadzenie" },
+ { id: "email1", render: renderEmail(0), title: "E-mail 1 z 3", emailIdx: 0 },
+ { id: "email2", render: renderEmail(1), title: "E-mail 2 z 3", emailIdx: 1 },
+ { id: "email3", render: renderEmail(2), title: "E-mail 3 z 3", emailIdx: 2 },
+ { id: "ai", render: renderAiExperience, title: "Doświadczenie z AI" },
+ { id: "reject", render: renderRejectQuestion, title: "Ostatnie pytanie" },
+ { id: "thanks", render: renderThanks, title: "Podsumowanie" }
+ ];
+ state.screen = Math.max(0, Math.min(SCREENS.length - 1, state.screen));
+
+ /* =============================================================
+ RENDER GŁÓWNY + PASEK POSTĘPU + NAWIGACJA
+ ============================================================= */
+ const app = document.getElementById("app");
+
+ function totalActiveSteps(){
+ return SCREENS.findIndex(s => s.id === "thanks"); // 8
+ }
+
+ function computeUnitProgress(){
+ // 3 ekrany wstępne (3) + 3 maile * 3 części (9) + AI (1) + pytanie końcowe (1) = 14 jednostek
+ const thanksIdx = totalActiveSteps();
+ let totalUnits = 0;
+ let currentUnit = 0;
+ for (let i = 0; i < thanksIdx; i++){
+ const s = SCREENS[i];
+ const weight = typeof s.emailIdx === "number" ? 3 : 1;
+ if (i < state.screen){
+ currentUnit += weight;
+ } else if (i === state.screen){
+ currentUnit += typeof s.emailIdx === "number" ? (state.emails[s.emailIdx].substep + 1) : 1;
+ }
+ totalUnits += weight;
+ }
+ return Math.round((currentUnit / totalUnits) * 100);
+ }
+
+ function updateProgress(){
+ const totalSteps = totalActiveSteps();
+ const stepPill = document.getElementById("stepPill");
+ const bar = document.getElementById("progressBar");
+ if (state.screen >= totalSteps){
+ bar.style.width = "100%";
+ stepPill.textContent = "Zakończone";
+ } else {
+ const cur = state.screen + 1;
+ bar.style.width = computeUnitProgress() + "%";
+ stepPill.textContent = `Krok ${cur} / ${totalSteps}`;
+ }
+ }
+
+ function showError(msg){
+ const e = document.getElementById("errBox");
+ if (!e) return;
+ e.textContent = msg;
+ e.style.display = "block";
+ e.scrollIntoView({ behavior: "smooth", block: "center" });
+ }
+ function clearError(){
+ const e = document.getElementById("errBox");
+ if (e) e.style.display = "none";
+ }
+
+ function nav({ onBack, onNext, nextLabel = "Dalej", backLabel = "Wstecz", nextDisabled = false, hideBack = false }){
+ const wrap = document.createElement("div");
+ wrap.className = "nav";
+
+ const backBtn = document.createElement("button");
+ backBtn.type = "button";
+ backBtn.className = "btn";
+ backBtn.textContent = backLabel;
+ backBtn.onclick = onBack;
+ if (hideBack) backBtn.style.visibility = "hidden";
+
+ const nextBtn = document.createElement("button");
+ nextBtn.type = "button";
+ nextBtn.className = "btn primary";
+ nextBtn.textContent = nextLabel;
+ nextBtn.disabled = nextDisabled;
+ nextBtn.onclick = onNext;
+
+ wrap.appendChild(backBtn);
+ wrap.appendChild(nextBtn);
+ return wrap;
+ }
+
+ function goTo(i){
+ state.screen = Math.max(0, Math.min(SCREENS.length - 1, i));
+ render();
+ }
+ function next(){ goTo(state.screen + 1); }
+ function back(){ goTo(state.screen - 1); }
+
+ function render(){
+ if (state._sendStatus !== "ok") saveState();
+ app.innerHTML = "";
+ updateProgress();
+ const screen = SCREENS[state.screen];
+ screen.render(app);
+ window.scrollTo({ top: 0, behavior: "smooth" });
+ }
+
+ /* =============================================================
+ KROK 1 — ŚWIADOMA ZGODA
+ ============================================================= */
+ function renderConsent(root){
+ const card = document.createElement("section");
+ card.className = "card";
+ card.innerHTML = `
+ <div class="card-h"><strong>Świadoma zgoda</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
+ <div class="card-b">
+ <h2>Witaj!</h2>
+ <p class="sub" style="margin-bottom:14px">
+ Zapraszam Cię do udziału w badaniu dotyczącym stylu komunikacji w e-mailach biznesowych.
+ Badanie jest anonimowe i zajmie około 5–7 minut. Przed rozpoczęciem zapoznaj się z poniższymi informacjami.
+ </p>
+
+ <h3>Informacja o badaniu i świadoma zgoda</h3>
+ <div class="consent-box">
+ <p><strong>Kto prowadzi badanie:</strong> Maria Śnitko, Uniwersytet SWPS. Badanie jest realizowane w ramach pracy dyplomowej.</p>
+ <p><strong>Cel badania:</strong> poznanie, jak odbiorcy postrzegają styl e-maili biznesowych, w tym tekstów, które mogły powstać przy wsparciu narzędzi sztucznej inteligencji (AI).</p>
+ <p><strong>Przebieg:</strong> zapoznasz się z krótkim opisem sytuacji, przeczytasz 3 wersje wiadomości od przełożonego, wskażesz zdania, które odebrał(a)byś negatywnie lub pozytywnie, i ocenisz każdą wiadomość na kilku skalach. Na koniec odpowiesz na kilka pytań o swoje doświadczenie z AI oraz jedno krótkie pytanie podsumowujące.</p>
+ <p><strong>Czas trwania:</strong> około 5–7 minut.</p>
+ <p><strong>Jakie dane zbieramy:</strong> wyłącznie Twoje odpowiedzi w badaniu, przedział roku urodzenia, staż i poziom stanowiska, losowo nadany numer uczestnika oraz czas rozpoczęcia i zakończenia badania. <strong>Nie zbieramy</strong> imienia i nazwiska, adresu e-mail, adresu IP ani informacji o Twoim urządzeniu czy przeglądarce.</p>
+ <p><strong>Anonimowość i przechowywanie danych:</strong> odpowiedzi nie pozwalają ustalić Twojej tożsamości. Są przechowywane w zabezpieczonym arkuszu Google, do którego dostęp ma wyłącznie osoba prowadząca badanie. Wyniki zostaną wykorzystane wyłącznie w celach naukowych i będą prezentowane tylko w formie zbiorczego opracowania. Prosimy, nie wpisuj w polach tekstowych danych, które mogłyby Cię zidentyfikować.</p>
+ <p><strong>Dobrowolność:</strong> udział jest dobrowolny. Możesz zrezygnować w dowolnym momencie bez podawania przyczyny — wystarczy zamknąć stronę; wtedy żadne Twoje odpowiedzi nie zostaną zapisane. Ponieważ badanie jest anonimowe, po wysłaniu odpowiedzi nie będzie możliwe wskazanie i usunięcie Twoich danych.</p>
+ <p><strong>Ryzyko i korzyści:</strong> udział nie wiąże się z żadnym znanym ryzykiem ani dyskomfortem. Za udział nie przysługuje wynagrodzenie; Twoje odpowiedzi pomogą lepiej zrozumieć komunikację w pracy w dobie AI.</p>
+ <p><strong>Kontakt:</strong> w razie pytań dotyczących badania napisz na adres <a href="mailto:msnitko@st.swps.edu.pl">msnitko@st.swps.edu.pl</a>.</p>
+ </div>
+
+ <label class="choice" id="consentBox" style="margin-top:16px">
+ <input type="checkbox" id="consentChk" />
+ <span>Oświadczam, że mam ukończone 18 lat, zapoznałem/am się z powyższymi informacjami i dobrowolnie wyrażam zgodę na udział w badaniu.</span>
+ </label>
+
+ <div id="errBox" class="err-msg"></div>
+ </div>
+ `;
+ root.appendChild(card);
+
+ const chk = card.querySelector("#consentChk");
+ const choice = card.querySelector("#consentBox");
+ chk.checked = state.consent;
+ if (state.consent) choice.classList.add("selected");
+ chk.addEventListener("change", () => {
+ state.consent = chk.checked;
+ choice.classList.toggle("selected", chk.checked);
+ clearError();
+ saveState();
+ });
+
+ root.appendChild(nav({
+ hideBack: true,
+ nextLabel: "Rozpocznij",
+ onNext: () => {
+ if (!state.consent){
+ showError("Aby kontynuować, potwierdź ukończenie 18 lat i zgodę na udział w badaniu.");
+ return;
+ }
+ next();
+ },
+ onBack: back
+ }));
+ }
+
+ /* =============================================================
+ KROK 2 — DEMOGRAFIA
+ ============================================================= */
+ function renderDemo(root){
+ const card = document.createElement("section");
+ card.className = "card";
+ card.innerHTML = `
+ <div class="card-h"><strong>Podstawowe informacje</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
+ <div class="card-b">
+ <h2>Powiedz nam coś o sobie</h2>
+ <p class="sub">Trzy krótkie pytania. Pomogą nam zinterpretować wyniki.</p>
+
+ <label>Rok urodzenia (przedział)</label>
+ <div class="choices horiz" id="ageGroup"></div>
+
+ <label>Doświadczenie zawodowe (lata)</label>
+ <div class="choices horiz" id="expGroup"></div>
+
+ <label>Poziom stanowiska</label>
+ <div class="choices horiz" id="jobGroup"></div>
+
+ <div id="errBox" class="err-msg"></div>
+ </div>
+ `;
+ root.appendChild(card);
+
+ buildRadioGroup(card.querySelector("#ageGroup"), "birthYear", BIRTH_YEAR_RANGES.map(v => ({ v, l: v })), state.demographics.birthYearRange, v => {
+ state.demographics.birthYearRange = v; clearError(); saveState();
+ });
+ buildRadioGroup(card.querySelector("#expGroup"), "exp", EXPERIENCE.map(v => ({ v, l: v })), state.demographics.experience, v => {
+ state.demographics.experience = v; clearError(); saveState();
+ });
+ buildRadioGroup(card.querySelector("#jobGroup"), "job", JOB_LEVELS.map(v => ({ v, l: v })), state.demographics.jobLevel, v => {
+ state.demographics.jobLevel = v; clearError(); saveState();
+ });
+
+ root.appendChild(nav({
+ onBack: back,
+ onNext: () => {
+ const d = state.demographics;
+ if (!d.birthYearRange || !d.experience || !d.jobLevel){
+ showError("Wypełnij wszystkie trzy pytania, aby kontynuować.");
+ return;
+ }
+ next();
+ }
+ }));
+ }
+
+ function buildRadioGroup(container, name, options, current, onChange){
+ container.innerHTML = "";
+ options.forEach(opt => {
+ const lab = document.createElement("label");
+ lab.className = "choice";
+ if (current === opt.v) lab.classList.add("selected");
+ const inp = document.createElement("input");
+ inp.type = "radio";
+ inp.name = name;
+ inp.value = opt.v;
+ inp.checked = current === opt.v;
+ const span = document.createElement("span");
+ span.textContent = opt.l;
+ lab.appendChild(inp);
+ lab.appendChild(span);
+ inp.addEventListener("change", () => {
+ container.querySelectorAll(".choice").forEach(c => c.classList.remove("selected"));
+ lab.classList.add("selected");
+ onChange(opt.v);
+ });
+ container.appendChild(lab);
+ });
+ }
+
+ /* =============================================================
+ KROK 3 — WPROWADZENIE DO SYTUACJI (przed pierwszym mailem)
+ ============================================================= */
+ function renderIntro(root){
+ const card = document.createElement("section");
+ card.className = "card";
+ card.innerHTML = `
+ <div class="card-h"><strong>Wprowadzenie</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
+ <div class="card-b">
+ <h2>Kontekst sytuacji</h2>
+ <div class="scenario-box">
+ Wyobraź sobie, że jesteś Michałem. Przez ostatnie pół roku angażowałeś się w pracę, ale nie osiągnąłeś wymaganego progu godzin w projektach dla klientów. Część czasu poświęciłeś na naukę potrzebną do wykonania trudniejszych zadań. Certyfikat uzyskałeś po terminie, a pozostałe cele osobiste zrealizowałeś zgodnie z planem. Nie otrzymałeś pełnej premii. Za chwilę przeczytasz trzy wersje wiadomości od przełożonego dotyczące tej samej sytuacji.
+ </div>
+ </div>
+ `;
+ root.appendChild(card);
+ root.appendChild(nav({
+ onBack: back,
+ onNext: next,
+ nextLabel: "Przejdź do wiadomości"
+ }));
+ }
+
+ /* =============================================================
+ KROKI 4–6 — TRZY MAILE (2 kroki zaznaczania zdań + skale oceny)
+ ============================================================= */
+ function renderEmail(emailIdx){
+ return function(root){
+ const mail = state.emails[emailIdx];
+ const substep = mail.substep; // 0 = negatywne, 1 = pozytywne, 2 = skale oceny
+ const isSentenceStep = substep === 0 || substep === 1;
+ const activeStepDef = isSentenceStep ? EMAIL_STEPS[substep] : null;
+ const stepState = isSentenceStep ? mail.steps[activeStepDef.key] : null;
+
+ const card = document.createElement("section");
+ card.className = "card";
+
+ const cardHeader = document.createElement("div");
+ cardHeader.className = "card-h";
+ cardHeader.innerHTML = `
+ <strong>E-mail ${mail.position} z 3</strong>
+ <span class="step-info">Część ${substep + 1} z 3</span>
+ `;
+ card.appendChild(cardHeader);
+
+ const cardBody = document.createElement("div");
+ cardBody.className = "card-b";
+
+ const blocks = document.createElement("div");
+ blocks.className = "blocks-grid";
+
+ if (isSentenceStep){
+ // === Blok z jedną kopią treści maila (tylko w krokach zaznaczania zdań) ===
+ const mailSection = document.createElement("div");
+
+ const promptBox = document.createElement("div");
+ promptBox.className = "task-prompt";
+ const showHowTo = emailIdx === 0;
+ promptBox.innerHTML = `
+ <p class="task-prompt-step">Pytanie ${substep + 1} z 2</p>
+ <p class="task-prompt-q">${escapeHtml(activeStepDef.question)}</p>
+ ${showHowTo ? `<p class="task-instr">Kliknij lub dotknij zdania, aby je zaznaczyć. Kliknij ponownie, aby je odznaczyć.</p>` : ""}
+ `;
+ mailSection.appendChild(promptBox);
+
+ const subj = document.createElement("p");
+ subj.className = "email-subject";
+ subj.innerHTML = `Temat: <b>${escapeHtml(mail.subject)}</b>`;
+ mailSection.appendChild(subj);
+
+ const emailEl = document.createElement("div");
+ emailEl.className = "email";
+ emailEl.dataset.emailId = mail.id;
+
+ const segInfo = EMAIL_SEGMENT_MAP[mail.id];
+ let noneChkRef = null;
+
+ const syncDomWithStepState = () => {
+ emailEl.querySelectorAll(".sent").forEach(lab => {
+ const sid = lab.dataset.sid;
+ const inp = lab.querySelector("input");
+ const sel = stepState.sentenceIds.includes(sid);
+ inp.checked = sel;
+ lab.classList.toggle("selected", sel);
+ });
+ if (noneChkRef){
+ noneChkRef.checked = stepState.none;
+ noneChkRef.closest(".none-choice").classList.toggle("selected", stepState.none);
+ }
+ };
+
+ segInfo.segments.forEach(seg => {
+ if (seg.type === "text"){
+ emailEl.appendChild(document.createTextNode(seg.text));
+ return;
+ }
+ const isSelected = stepState.sentenceIds.includes(seg.sentenceId);
+ const lab = document.createElement("label");
+ lab.className = "sent" + (isSelected ? " selected" : "");
+ lab.dataset.sid = seg.sentenceId;
+
+ const inp = document.createElement("input");
+ inp.type = "checkbox";
+ inp.className = "sr-input sent-input";
+ inp.value = seg.sentenceId;
+ inp.checked = isSelected;
+
+ const badge = document.createElement("span");
+ badge.className = "sent-badge";
+ badge.setAttribute("aria-hidden", "true");
+ badge.textContent = "✓";
+
+ const txt = document.createElement("span");
+ txt.className = "sent-text";
+ txt.textContent = seg.text;
+
+ inp.addEventListener("focus", () => lab.classList.add("focused"));
+ inp.addEventListener("blur", () => lab.classList.remove("focused"));
+ inp.addEventListener("keydown", e => {
+ if (e.key === "Enter"){
+ e.preventDefault();
+ inp.click();
+ }
+ });
+ inp.addEventListener("change", () => {
+ const orderMap = segInfo.byId;
+ if (inp.checked){
+ if (!stepState.sentenceIds.includes(seg.sentenceId)){
+ stepState.sentenceIds.push(seg.sentenceId);
+ stepState.sentenceIds.sort((a, b) => orderMap[a].order - orderMap[b].order);
+ }
+ stepState.none = false; // wybór zdania wyklucza „Żaden fragment”
+ } else {
+ stepState.sentenceIds = stepState.sentenceIds.filter(id => id !== seg.sentenceId);
+ // odznaczenie ostatniego zdania NIE ustawia automatycznie „Żaden fragment”
+ }
+ stepState.ts = new Date().toISOString();
+ syncDomWithStepState();
+ saveState();
+ });
+
+ lab.appendChild(inp);
+ lab.appendChild(badge);
+ lab.appendChild(txt);
+ emailEl.appendChild(lab);
+ });
+
+ mailSection.appendChild(emailEl);
+
+ const noneWrap = document.createElement("div");
+ noneWrap.className = "none-wrap";
+ const noneLabel = document.createElement("label");
+ noneLabel.className = "choice none-choice" + (stepState.none ? " selected" : "");
+ const noneChk = document.createElement("input");
+ noneChk.type = "checkbox";
+ noneChk.checked = stepState.none;
+ noneChkRef = noneChk;
+ const noneSpan = document.createElement("span");
+ noneSpan.textContent = "Żaden fragment";
+
+ noneChk.addEventListener("keydown", e => {
+ if (e.key === "Enter"){
+ e.preventDefault();
+ noneChk.click();
+ }
+ });
+ noneChk.addEventListener("change", () => {
+ if (noneChk.checked){
+ stepState.none = true;
+ stepState.sentenceIds = []; // „Żaden fragment” rozłączne z wyborem zdań
+ } else {
+ stepState.none = false;
+ }
+ stepState.ts = new Date().toISOString();
+ syncDomWithStepState();
+ saveState();
+ });
+
+ noneLabel.appendChild(noneChk);
+ noneLabel.appendChild(noneSpan);
+ noneWrap.appendChild(noneLabel);
+ mailSection.appendChild(noneWrap);
+
+ blocks.appendChild(mailSection);
+ }
+
+ // === Skale oceny maila — widoczne w kroku 3 bez ponownego wyświetlania treści ===
+ if (substep === 2){
+ const ratingSection = document.createElement("div");
+ ratingSection.className = "section-rating";
+ ratingSection.id = "ratingSection";
+ ratingSection.innerHTML = `
+ <h3>Ocena wiadomości</h3>
+ <p class="sub" style="margin-bottom:6px">Oceń całość e-maila na kilku skalach.</p>
+
+ ${likertBlock("Naturalność", "Na ile język wydaje się naturalny i płynny?", "naturalnosc", "bardzo sztuczny", "bardzo naturalny")}
+ ${likertBlock("Typowość", "Na ile mail brzmi jak wiadomości, które otrzymujesz w pracy?", "typowosc", "zupełnie nietypowy", "bardzo typowy")}
+ ${likertBlock("Wiarygodność", "Na ile nadawca wydaje się wiedzieć, o czym pisze?", "wiarygodnosc", "zdecydowanie nie", "zdecydowanie tak")}
+ ${likertBlock("Relacyjność", "Na ile ta wiadomość zachęca do dalszej współpracy?", "relacyjnosc", "wcale nie zachęca", "bardzo zachęca")}
+
+ <label>Na ile uważasz, że tekst był współtworzony lub wspomagany przez AI?</label>
+ <div class="ai-scale ai-likelihood"></div>
+
+ ${likertBlock("Pewność oceny", "Jak bardzo jesteś pewny/a swojej oceny?", "pewnosc", "zgaduję", "bardzo pewny")}
+ `;
+ blocks.appendChild(ratingSection);
+
+ bindLikert(ratingSection, "naturalnosc", mail);
+ bindLikert(ratingSection, "typowosc", mail);
+ bindLikert(ratingSection, "wiarygodnosc", mail);
+ bindLikert(ratingSection, "relacyjnosc", mail);
+ bindLikert(ratingSection, "pewnosc", mail);
+ bindAiLikelihood(ratingSection.querySelector(".ai-likelihood"), mail);
+ }
+
+ cardBody.appendChild(blocks);
+
+ const errBox = document.createElement("div");
+ errBox.id = "errBox";
+ errBox.className = "err-msg";
+ cardBody.appendChild(errBox);
+
+ card.appendChild(cardBody);
+ root.appendChild(card);
+
+ root.appendChild(nav({
+ onBack: () => {
+ if (mail.substep > 0){
+ mail.substep -= 1;
+ render();
+ } else {
+ back();
+ }
+ },
+ onNext: () => {
+ if (mail.substep === 0){
+ mail.substep = 1;
+ render();
+ return;
+ }
+ if (mail.substep === 1){
+ mail.substep = 2;
+ render();
+ return;
+ }
+ const r = mail.ratings;
+ const missing = ["naturalnosc","typowosc","wiarygodnosc","relacyjnosc","ai_likelihood","pewnosc"].filter(k => r[k] == null);
+ if (missing.length){
+ showError("Aby przejść dalej, odpowiedz na wszystkie pytania oceny całościowej.");
+ return;
+ }
+ next();
+ }
+ }));
+ };
+ }
+
+ function likertBlock(title, question, key, leftLabel, rightLabel){
+ return `
+ <label style="margin-top:14px"><strong>${title}.</strong> ${question}</label>
+ <div class="likert" data-key="${key}">
+ ${LIKERT_5.map(o => `
+ <label data-val="${o.v}"><input type="radio" class="sr-input" name="${key}" value="${o.v}"/><span class="num">${o.l}</span></label>
+ `).join("")}
+ </div>
+ <div class="likert-anchors"><span>${leftLabel}</span><span>${rightLabel}</span></div>
+ `;
+ }
+
+ function bindLikert(container, key, mail){
+ const group = container.querySelector(`.likert[data-key="${key}"]`);
+ if (!group) return;
+ group.querySelectorAll("label").forEach(lab => {
+ const val = Number(lab.dataset.val);
+ const inp = lab.querySelector("input");
+ if (mail.ratings[key] === val){
+ lab.classList.add("selected");
+ inp.checked = true;
+ }
+ inp.addEventListener("focus", () => lab.classList.add("focused"));
+ inp.addEventListener("blur", () => lab.classList.remove("focused"));
+ inp.addEventListener("change", () => {
+ group.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
+ lab.classList.add("selected");
+ mail.ratings[key] = val;
+ clearError();
+ saveState();
+ });
+ });
+ }
+
+ function bindAiLikelihood(container, mail){
+ container.innerHTML = "";
+ AI_LIKELIHOOD.forEach(o => {
+ const lab = document.createElement("label");
+ const inp = document.createElement("input");
+ inp.type = "radio";
+ inp.className = "sr-input";
+ inp.name = "ai_likelihood";
+ inp.value = String(o.v);
+ const span = document.createElement("span");
+ span.textContent = o.l;
+ if (mail.ratings.ai_likelihood === o.v){
+ lab.classList.add("selected");
+ inp.checked = true;
+ }
+ inp.addEventListener("focus", () => lab.classList.add("focused"));
+ inp.addEventListener("blur", () => lab.classList.remove("focused"));
+ inp.addEventListener("change", () => {
+ container.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
+ lab.classList.add("selected");
+ mail.ratings.ai_likelihood = o.v;
+ clearError();
+ saveState();
+ });
+ lab.appendChild(inp);
+ lab.appendChild(span);
+ container.appendChild(lab);
+ });
+ }
+
+ /* =============================================================
+ KROK 7 — DOŚWIADCZENIE Z AI (pytania, skale i obowiązkowość bez zmian)
+ ============================================================= */
+ function renderAiExperience(root){
+ const card = document.createElement("section");
+ card.className = "card";
+ card.innerHTML = `
+ <div class="card-h"><strong>Doświadczenie z AI</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
+ <div class="card-b">
+ <h2>Twoje doświadczenie z AI</h2>
+
+ <label>1. Jak często korzystasz z AI do pisania tekstów?</label>
+ <div class="likert" data-key="freqUse">
+ ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" class="sr-input" name="freqUse" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
+ </div>
+ <div class="likert-anchors"><span>nigdy</span><span>bardzo często</span></div>
+
+ <label>2. Do jakich zadań używasz AI? (zaznacz wszystkie pasujące)</label>
+ <div class="choices" id="aiTasks"></div>
+
+ <label>3. Jak oceniasz swoją znajomość AI?</label>
+ <div class="likert" data-key="knowledge">
+ ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" class="sr-input" name="knowledge" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
+ </div>
+ <div class="likert-anchors"><span>brak</span><span>bardzo dobra</span></div>
+
+ <label>4. Jak często masz kontakt z tekstami, które mogą być wspomagane przez AI?</label>
+ <div class="likert" data-key="contactAi">
+ ${LIKERT_5.map(o => `<label data-val="${o.v}"><input type="radio" class="sr-input" name="contactAi" value="${o.v}"/><span class="num">${o.l}</span></label>`).join("")}
+ </div>
+ <div class="likert-anchors"><span>nigdy</span><span>bardzo często</span></div>
+
+ <div id="errBox" class="err-msg"></div>
+ </div>
+ `;
+ root.appendChild(card);
+
+ ["freqUse","knowledge","contactAi"].forEach(key => {
+ const group = card.querySelector(`.likert[data-key="${key}"]`);
+ group.querySelectorAll("label").forEach(lab => {
+ const val = Number(lab.dataset.val);
+ const inp = lab.querySelector("input");
+ if (state.aiExperience[key] === val){
+ lab.classList.add("selected");
+ inp.checked = true;
+ }
+ inp.addEventListener("focus", () => lab.classList.add("focused"));
+ inp.addEventListener("blur", () => lab.classList.remove("focused"));
+ inp.addEventListener("change", () => {
+ group.querySelectorAll("label").forEach(l => l.classList.remove("selected"));
+ lab.classList.add("selected");
+ state.aiExperience[key] = val;
+ clearError();
+ saveState();
+ });
+ });
+ });
+
+ const tasksWrap = card.querySelector("#aiTasks");
+ AI_TASKS.forEach(t => {
+ const lab = document.createElement("label");
+ lab.className = "choice";
+ const checked = state.aiExperience.tasks.includes(t);
+ if (checked) lab.classList.add("selected");
+ lab.innerHTML = `<input type="checkbox" value="${escapeAttr(t)}" ${checked ? "checked" : ""}/><span>${escapeHtml(t)}</span>`;
+ lab.querySelector("input").addEventListener("change", e => {
+ const v = e.target.value;
+ if (e.target.checked){
+ if (!state.aiExperience.tasks.includes(v)) state.aiExperience.tasks.push(v);
+ lab.classList.add("selected");
+ } else {
+ state.aiExperience.tasks = state.aiExperience.tasks.filter(x => x !== v);
+ lab.classList.remove("selected");
+ }
+ clearError();
+ saveState();
+ });
+ tasksWrap.appendChild(lab);
+ });
+
+ root.appendChild(nav({
+ onBack: back,
+ onNext: () => {
+ const a = state.aiExperience;
+ if (a.freqUse == null || a.knowledge == null || a.contactAi == null){
+ showError("Odpowiedz na pytania 1, 3 i 4. Pytanie 2 może pozostać puste.");
+ return;
+ }
+ next();
+ }
+ }));
+ }
+
+ /* =============================================================
+ KROK 8 — OSTATNIE PYTANIE (perspektywa przełożonego, opcjonalne)
+ ============================================================= */
+ function renderRejectQuestion(root){
+ const card = document.createElement("section");
+ card.className = "card";
+ card.innerHTML = `
+ <div class="card-h"><strong>Ostatnie pytanie</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
+ <div class="card-b">
+ <h2>Ostatnie pytanie</h2>
+ <label style="margin-top:6px">Postaw się teraz na miejscu przełożonego. Którego z tych e-maili nie wysłał(a)byś do swojego pracownika?</label>
+ <div class="choices" id="rejectChoices"></div>
+ <div id="clearRejectWrap" style="margin-top:8px; display:none">
+ <button type="button" class="btn" id="btnClearReject" style="padding:7px 12px; font-size:13px">Wyczyść wybór (pomiń pytanie)</button>
+ </div>
+ <p class="field-hint">Możesz pominąć to pytanie i przejść dalej. Poniżej możesz podejrzeć treść wszystkich trzech wiadomości.</p>
+
+ <div class="previews" id="emailPreviews"></div>
+ <div id="errBox" class="err-msg"></div>
+ </div>
+ `;
+ root.appendChild(card);
+
+ const options = [
+ ...state.emails.map(m => ({ v: m.id, l: `E-mail ${m.position}` })),
+ { v: "none", l: "Nie odrzucił(a)bym żadnego" }
+ ];
+ const choicesEl = card.querySelector("#rejectChoices");
+ const clearWrap = card.querySelector("#clearRejectWrap");
+ const updateClearVisibility = () => {
+ clearWrap.style.display = state.rejectedEmailId ? "block" : "none";
+ };
+
+ buildRadioGroup(choicesEl, "rejectedEmail", options, state.rejectedEmailId, v => {
+ state.rejectedEmailId = v; // stałe ID maila ("mail_01".."mail_03") lub "none"
+ updateClearVisibility();
+ saveState();
+ });
+ updateClearVisibility();
+
+ card.querySelector("#btnClearReject").addEventListener("click", () => {
+ state.rejectedEmailId = "";
+ choicesEl.querySelectorAll("input").forEach(inp => { inp.checked = false; });
+ choicesEl.querySelectorAll(".choice").forEach(c => c.classList.remove("selected"));
+ updateClearVisibility();
+ saveState();
+ });
+
+ const previewsEl = card.querySelector("#emailPreviews");
+ state.emails.forEach(m => {
+ const det = document.createElement("details");
+ det.className = "preview-item";
+ det.innerHTML = `
+ <summary>Podgląd: E-mail ${m.position}</summary>
+ <div class="preview-body">
+ <p class="email-subject">Temat: <b>${escapeHtml(m.subject)}</b></p>
+ <div class="email readonly">${escapeHtml(m.body)}</div>
+ </div>
+ `;
+ previewsEl.appendChild(det);
+ });
+
+ root.appendChild(nav({
+ onBack: back,
+ onNext: () => { submitAndFinish(); },
+ nextLabel: "Zakończ i wyślij"
+ }));
+ }
+
+ /* =============================================================
+ EKRAN KOŃCOWY — DZIĘKUJEMY (po wysyłce)
+ ============================================================= */
+ function renderThanks(root){
+ const st = state._sendStatus;
+ const card = document.createElement("section");
+ card.className = "card";
+ let inner;
+ if (st === "ok"){
+ inner = `
+ <h2 style="margin-top:8px">Dziękujemy za udział!</h2>
+ <div class="ok-msg">Twoje odpowiedzi zostały zapisane. Możesz zamknąć tę kartę przeglądarki.</div>`;
+ } else if (st === "err"){
+ inner = `
+ <h2 style="margin-top:8px">Prawie gotowe…</h2>
+ <div class="err-msg" style="display:block">Nie udało się zapisać odpowiedzi (np. brak internetu). Twoje odpowiedzi są zachowane na tym urządzeniu — sprawdź połączenie i spróbuj ponownie. Nie zamykaj tej karty.</div>
+ <div class="row" style="justify-content:center; margin-top:14px">
+ <button type="button" class="btn primary" id="btnRetry">Spróbuj ponownie wysłać</button>
+ </div>`;
+ } else {
+ inner = `
+ <h2 style="margin-top:8px">Zapisywanie odpowiedzi…</h2>
+ <p class="sub"><span class="spinner"></span> Proszę nie zamykać tej karty.</p>`;
+ }
+ card.innerHTML = `
+ <div class="card-h"><strong>Podsumowanie</strong><span class="step-info">koniec</span></div>
+ <div class="card-b center">${inner}</div>`;
+ root.appendChild(card);
+ const retry = card.querySelector("#btnRetry");
+ if (retry) retry.onclick = () => submitAndFinish();
+ }
+
+ /* =============================================================
+ WYSYŁKA — jeden batch payload do Apps Script
+ ============================================================= */
+ let sending = false;
+ async function submitAndFinish(){
+ if (sending || state._sendStatus === "ok") return;
+ sending = true;
+
+ const payload = buildPayload();
+ state.screen = SCREENS.findIndex(s => s.id === "thanks");
+ state._sendStatus = "sending";
+ render();
+
+ try {
+ if (IS_DEV){
+ window.__lastPayload = payload;
+ console.warn("DEV_MODE — payload NIE został wysłany:", payload);
+ await new Promise(r => setTimeout(r, 400));
+ if (DEV_PARAM === "err") throw new Error("Symulowany błąd wysyłki (?dev=err)");
+ } else {
+ if (!SCRIPT_URL) throw new Error("Brak SCRIPT_URL — konfiguracja niekompletna");
+ const body = new URLSearchParams();
+ body.append("payload", JSON.stringify(payload));
+ const ctrl = new AbortController();
+ const timer = setTimeout(() => ctrl.abort(), 30000);
+ let res;
+ try {
+ res = await fetch(SCRIPT_URL, { method: "POST", body, redirect: "follow", signal: ctrl.signal });
+ } finally { clearTimeout(timer); }
+ const json = await res.json().catch(() => null);
+ if (!res.ok || !json || json.ok !== true){
+ throw new Error((json && json.error) || ("HTTP " + res.status));
+ }
+ }
+ state._sendStatus = "ok";
+ clearSavedState();
+ } catch (e){
+ console.error("Błąd zapisu:", e);
+ state._sendStatus = "err";
+ } finally {
+ sending = false;
+ }
+ render();
+ }
+
+ function getStepStatus(stepObj){
+ if (stepObj.sentenceIds.length > 0) return "selected";
+ if (stepObj.none === true) return "none";
+ return "no_answer";
+ }
+
+ function buildPayload(){
+ const completedAt = new Date().toISOString();
+ const respondent = {
+ respondentId: state.respondentId,
+ consent: state.consent ? 1 : 0,
+ birthYearRange: state.demographics.birthYearRange,
+ ageRange: state.demographics.birthYearRange,
+ experience: state.demographics.experience,
+ jobLevel: state.demographics.jobLevel,
+ aiFreqUse: state.aiExperience.freqUse,
+ aiTasks: state.aiExperience.tasks.join("; "),
+ aiKnowledge: state.aiExperience.knowledge,
+ aiContact: state.aiExperience.contactAi,
+ qualitative: "",
+ rejectedEmailId: state.rejectedEmailId || "",
+ startedAt: state.startedAt,
+ completedAt,
+ emailOrder: state.emails.map(e => `${e.position}:${e.id}`).join(",")
+ };
+
+ const annotations = [];
+ const sentenceSteps = [];
+
+ state.emails.forEach(mail => {
+ const segMap = EMAIL_SEGMENT_MAP[mail.id].byId;
+ ["negatywne", "pozytywne"].forEach(dir => {
+ const stepObj = mail.steps[dir];
+ const status = getStepStatus(stepObj);
+ sentenceSteps.push({
+ emailId: mail.id,
+ mail_position: mail.position,
+ valence: dir,
+ status,
+ sentenceIds: stepObj.sentenceIds.slice()
+ });
+ stepObj.sentenceIds.forEach(sid => {
+ const seg = segMap[sid];
+ if (!seg) return;
+ annotations.push({
+ respondentId: state.respondentId,
+ emailId: mail.id,
+ mail_position: mail.position,
+ sentenceId: seg.sentenceId,
+ valence: dir,
+ start: seg.start,
+ end: seg.end,
+ text: seg.text,
+ ts: stepObj.ts || completedAt
+ });
+ });
+ });
+ });
+
+ const ratings = state.emails.map(mail => ({
+ respondentId: state.respondentId,
+ emailId: mail.id,
+ mail_position: mail.position,
+ naturalnosc: mail.ratings.naturalnosc,
+ typowosc: mail.ratings.typowosc,
+ wiarygodnosc: mail.ratings.wiarygodnosc,
+ relacyjnosc: mail.ratings.relacyjnosc,
+ ai_likelihood: mail.ratings.ai_likelihood,
+ pewnosc: mail.ratings.pewnosc,
+ neg_status: getStepStatus(mail.steps.negatywne),
+ neg_sentences: mail.steps.negatywne.sentenceIds.join(";"),
+ pos_status: getStepStatus(mail.steps.pozytywne),
+ pos_sentences: mail.steps.pozytywne.sentenceIds.join(";"),
+ ts: completedAt
+ }));
+
+ return {
+ meta: { study: "AI_vibe_full", schema: INSTRUMENT_VERSION, sentAt: completedAt },
+ respondent,
+ sentenceSteps,
+ annotations,
+ ratings
+ };
+ }
+
+ /* =============================================================
+ UTILS
+ ============================================================= */
+ function escapeHtml(s){
+ return String(s)
+ .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ }
+ function escapeAttr(s){ return escapeHtml(s); }
+
+ /* === START === */
+ render();
+ </script>
 </body>
 </html>
