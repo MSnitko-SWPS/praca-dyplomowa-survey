@@ -215,7 +215,7 @@
  }
  .section-rating h3{margin-top:0; font-size:16px}
 
- /* === Podgląd maili w ostatnim pytaniu === */
+ /* === Podgląd maila w ostatnim pytaniu === */
  .previews{display:flex; flex-direction:column; gap:8px; margin-top:18px}
  .preview-item{
  border:1px solid var(--line); border-radius:10px; background:#f9fafb; overflow:hidden;
@@ -304,10 +304,10 @@
  <h1>Badanie: styl komunikacji w e-mailach biznesowych</h1>
  <p class="sub">Czas wypełnienia: ok. 5–7 minut • Badanie anonimowe</p>
  </div>
- <div class="pill" id="stepPill">Krok 1 / 8</div>
+ <div class="pill" id="stepPill">Krok 1 / 6</div>
  </header>
 
- <div class="progress"><span id="progressBar" style="width:7%"></span></div>
+ <div class="progress"><span id="progressBar" style="width:13%"></span></div>
 
  <main id="app"></main>
  </div>
@@ -320,14 +320,15 @@
  // Tylko do testów lokalnych: true = symulacja wysyłki bez zapisu. NA PRODUKCJI ZAWSZE false.
  // Lokalnie można też użyć parametru ?dev=1 (sukces) lub ?dev=err (symulacja błędu wysyłki).
  const DEV_MODE = false;
- const DEV_PARAM = new URLSearchParams(window.location.search).get("dev");
+ const URL_PARAMS = new URLSearchParams(window.location.search);
+ const DEV_PARAM = URL_PARAMS.get("dev");
  const IS_DEV = DEV_MODE || DEV_PARAM === "1" || DEV_PARAM === "err";
  if (IS_DEV) document.getElementById("devBanner").style.display = "block";
 
- const INSTRUMENT_VERSION = "v4";
+ const INSTRUMENT_VERSION = "v5";
 
  /* =============================================================
- TREŚĆ TRZECH MAILI (zgodność znak po znaku z v3)
+ PULA TRZECH MAILI (zgodność znak po znaku z v3; losowany 1 per osoba)
  ============================================================= */
  const EMAILS = [
  {
@@ -570,21 +571,15 @@ Kamil
  ];
 
  /* =============================================================
- STAN GLOBALNY
+ STAN GLOBALNY — JEDEN WYLOSOWANY RODZAJ MAILA PER OSOBA
  ============================================================= */
+ const EMAILS_PER_RESPONDENT = 1;
+
  function uuid(){
  if (window.crypto && typeof crypto.randomUUID === "function") return "r-" + crypto.randomUUID();
  return "r-" + Date.now().toString(36) + "-" +
  Math.random().toString(36).slice(2,8) +
  Math.random().toString(36).slice(2,6);
- }
- function shuffle(arr){
- const a = arr.slice();
- for (let i = a.length - 1; i > 0; i--){
- const j = Math.floor(Math.random() * (i + 1));
- [a[i], a[j]] = [a[j], a[i]];
- }
- return a;
  }
  function makeEmailState(m, i){
  return {
@@ -603,6 +598,15 @@ Kamil
  }
  };
  }
+ function pickAssignedEmails(){
+ if (IS_DEV){
+ const forcedId = URL_PARAMS.get("mail");
+ const forced = EMAILS.find(m => m.id === forcedId);
+ if (forced) return [makeEmailState(forced, 0)];
+ }
+ const idx = Math.floor(Math.random() * EMAILS.length);
+ return [makeEmailState(EMAILS[idx], 0)];
+ }
 
  const state = {
  version: INSTRUMENT_VERSION,
@@ -611,16 +615,16 @@ Kamil
  consent: false,
  demographics: { birthYearRange: "", experience: "", jobLevel: "" },
  aiExperience: { freqUse: null, tasks: [], knowledge: null, contactAi: null },
- rejectedEmailId: "", // "" = pominięto, "none" = nie odrzucił(a)bym żadnego, albo stałe ID maila ("mail_01".."mail_03")
- emails: shuffle(EMAILS).map(makeEmailState),
+ rejectedEmailId: "", // "" = pominięto, "none" = wysłał(a)bym ten e-mail, albo stałe ID odrzuconego maila ("mail_01".."mail_03")
+ emails: pickAssignedEmails(),
  screen: 0,
  _sendStatus: null
  };
 
  /* =============================================================
- ZAPIS POSTĘPU (osobny klucz v4 — nie wczytuje danych pilotażu v3)
+ ZAPIS POSTĘPU (osobny klucz v5 — nie wczytuje sesji v3 ani 3-mailowych v4)
  ============================================================= */
- const STORAGE_KEY = "ai_vibe_state_v4";
+ const STORAGE_KEY = "ai_vibe_state_v5";
  function saveState(){
  if (state._sendStatus === "ok") return;
  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
@@ -634,7 +638,7 @@ Kamil
  if (!raw) return;
  const saved = JSON.parse(raw);
  if (!saved || saved.version !== INSTRUMENT_VERSION || !saved.respondentId) return;
- if (!Array.isArray(saved.emails) || saved.emails.length !== EMAILS.length) return;
+ if (!Array.isArray(saved.emails) || saved.emails.length !== EMAILS_PER_RESPONDENT) return;
 
  const canonicalById = {};
  EMAILS.forEach(m => { canonicalById[m.id] = m; });
@@ -687,7 +691,8 @@ Kamil
  ? saved.aiExperience.tasks.filter(t => AI_TASKS.includes(t))
  : [];
  }
- const allowedRejected = ["", "none", "mail_01", "mail_02", "mail_03"];
+ const assignedId = restoredEmails[0].id;
+ const allowedRejected = ["", "none", assignedId];
  state.rejectedEmailId = allowedRejected.includes(saved.rejectedEmailId) ? saved.rejectedEmailId : "";
  state.emails = restoredEmails;
  state.screen = Number.isInteger(saved.screen) ? saved.screen : 0;
@@ -698,15 +703,13 @@ Kamil
  window.addEventListener("pagehide", saveState);
 
  /* =============================================================
- LISTA EKRANÓW (8 aktywnych kroków + ekran podziękowania)
+ LISTA EKRANÓW (6 aktywnych kroków + ekran podziękowania)
  ============================================================= */
  const SCREENS = [
  { id: "consent", render: renderConsent, title: "Świadoma zgoda" },
  { id: "demo", render: renderDemo, title: "Podstawowe informacje" },
  { id: "intro", render: renderIntro, title: "Wprowadzenie" },
- { id: "email1", render: renderEmail(0), title: "E-mail 1 z 3", emailIdx: 0 },
- { id: "email2", render: renderEmail(1), title: "E-mail 2 z 3", emailIdx: 1 },
- { id: "email3", render: renderEmail(2), title: "E-mail 3 z 3", emailIdx: 2 },
+ { id: "email1", render: renderEmail(0), title: "Wiadomość e-mail", emailIdx: 0 },
  { id: "ai", render: renderAiExperience, title: "Doświadczenie z AI" },
  { id: "reject", render: renderRejectQuestion, title: "Ostatnie pytanie" },
  { id: "thanks", render: renderThanks, title: "Podsumowanie" }
@@ -719,11 +722,11 @@ Kamil
  const app = document.getElementById("app");
 
  function totalActiveSteps(){
- return SCREENS.findIndex(s => s.id === "thanks"); // 8
+ return SCREENS.findIndex(s => s.id === "thanks"); // 6
  }
 
  function computeUnitProgress(){
- // 3 ekrany wstępne (3) + 3 maile * 3 części (9) + AI (1) + pytanie końcowe (1) = 14 jednostek
+ // 3 ekrany wstępne (3) + 1 mail * 3 części (3) + AI (1) + pytanie końcowe (1) = 8 jednostek
  const thanksIdx = totalActiveSteps();
  let totalUnits = 0;
  let currentUnit = 0;
@@ -824,10 +827,10 @@ Kamil
  <div class="consent-box">
  <p><strong>Kto prowadzi badanie:</strong> Maria Śnitko, Uniwersytet SWPS. Badanie jest realizowane w ramach pracy dyplomowej.</p>
  <p><strong>Cel badania:</strong> poznanie, jak odbiorcy postrzegają styl e-maili biznesowych, w tym tekstów, które mogły powstać przy wsparciu narzędzi sztucznej inteligencji (AI).</p>
- <p><strong>Przebieg:</strong> zapoznasz się z krótkim opisem sytuacji, przeczytasz 3 wersje wiadomości od przełożonego, wskażesz zdania, które odebrał(a)byś negatywnie lub pozytywnie, i ocenisz każdą wiadomość na kilku skalach. Na koniec odpowiesz na kilka pytań o swoje doświadczenie z AI oraz jedno krótkie pytanie podsumowujące.</p>
+ <p><strong>Przebieg:</strong> zapoznasz się z krótkim opisem sytuacji, przeczytasz wiadomość e-mail od przełożonego, wskażesz zdania, które odebrał(a)byś negatywnie lub pozytywnie, i ocenisz tę wiadomość na kilku skalach. Na koniec odpowiesz na kilka pytań o swoje doświadczenie z AI oraz jedno krótkie pytanie podsumowujące.</p>
  <p><strong>Czas trwania:</strong> około 5–7 minut.</p>
  <p><strong>Jakie dane zbieramy:</strong> wyłącznie Twoje odpowiedzi w badaniu, przedział roku urodzenia, staż i poziom stanowiska, losowo nadany numer uczestnika oraz czas rozpoczęcia i zakończenia badania. <strong>Nie zbieramy</strong> imienia i nazwiska, adresu e-mail, adresu IP ani informacji o Twoim urządzeniu czy przeglądarce.</p>
- <p><strong>Anonimowość i przechowywanie danych:</strong> odpowiedzi nie pozwalają ustalić Twojej tożsamości. Są przechowywane w zabezpieczonym arkuszu Google, do którego dostęp ma wyłącznie osoba prowadząca badanie. Wyniki zostaną wykorzystane wyłącznie w celach naukowych i będą prezentowane tylko w formie zbiorczego opracowania. Prosimy, nie wpisuj w polach tekstowych danych, które mogłyby Cię zidentyfikować.</p>
+ <p><strong>Anonimowość i przechowywanie danych:</strong> odpowiedzi nie pozwalają ustalić Twojej tożsamości. Są przechowywane w zabezpieczonym arkuszu Google, do którego dostęp ma wyłącznie osoba prowadząca badanie. Wyniki zostaną wykorzystane wyłącznie w celach naukowych i będą prezentowane tylko w formie zbiorczej. Prosimy, nie wpisuj w polach tekstowych danych, które mogłyby Cię zidentyfikować.</p>
  <p><strong>Dobrowolność:</strong> udział jest dobrowolny. Możesz zrezygnować w dowolnym momencie bez podawania przyczyny — wystarczy zamknąć stronę; wtedy żadne Twoje odpowiedzi nie zostaną zapisane. Ponieważ badanie jest anonimowe, po wysłaniu odpowiedzi nie będzie możliwe wskazanie i usunięcie Twoich danych.</p>
  <p><strong>Ryzyko i korzyści:</strong> udział nie wiąże się z żadnym znanym ryzykiem ani dyskomfortem. Za udział nie przysługuje wynagrodzenie; Twoje odpowiedzi pomogą lepiej zrozumieć komunikację w pracy w dobie AI.</p>
  <p><strong>Kontakt:</strong> w razie pytań dotyczących badania napisz na adres <a href="mailto:msnitko@st.swps.edu.pl">msnitko@st.swps.edu.pl</a>.</p>
@@ -942,7 +945,7 @@ Kamil
  }
 
  /* =============================================================
- KROK 3 — WPROWADZENIE DO SYTUACJI (przed pierwszym mailem)
+ KROK 3 — WPROWADZENIE DO SYTUACJI (przed wiadomością)
  ============================================================= */
  function renderIntro(root){
  const card = document.createElement("section");
@@ -952,7 +955,7 @@ Kamil
  <div class="card-b">
  <h2>Kontekst sytuacji</h2>
  <div class="scenario-box">
- Wyobraź sobie, że jesteś Michałem. Przez ostatnie pół roku angażowałeś się w pracę, ale nie osiągnąłeś wymaganego progu godzin w projektach dla klientów. Część czasu poświęciłeś na naukę potrzebną do wykonania trudniejszych zadań. Certyfikat uzyskałeś po terminie, a pozostałe cele osobiste zrealizowałeś zgodnie z planem. Nie otrzymałeś pełnej premii. Za chwilę przeczytasz trzy wersje wiadomości od przełożonego dotyczące tej samej sytuacji.
+ Wyobraź sobie, że jesteś Michałem. Przez ostatnie pół roku angażowałeś się w pracę, ale nie osiągnąłeś wymaganego progu godzin w projektach dla klientów. Część czasu poświęciłeś na naukę potrzebną do wykonania trudniejszych zadań. Certyfikat uzyskałeś po terminie, a pozostałe cele osobiste zrealizowałeś zgodnie z planem. Nie otrzymałeś pełnej premii. Za chwilę przeczytasz wiadomość od przełożonego dotyczącą tej sytuacji.
  </div>
  </div>
  `;
@@ -965,7 +968,7 @@ Kamil
  }
 
  /* =============================================================
- KROKI 4–6 — TRZY MAILE (2 kroki zaznaczania zdań + skale oceny)
+ KROK 4 — WIADOMOŚĆ E-MAIL (2 kroki zaznaczania zdań + skale oceny bez tekstu)
  ============================================================= */
  function renderEmail(emailIdx){
  return function(root){
@@ -981,8 +984,8 @@ Kamil
  const cardHeader = document.createElement("div");
  cardHeader.className = "card-h";
  cardHeader.innerHTML = `
- <strong>E-mail ${mail.position} z 3</strong>
- <span class="step-info">Część ${substep + 1} z 3</span>
+ <strong>Wiadomość od przełożonego</strong>
+ <span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()} • Część ${substep + 1} z 3</span>
  `;
  card.appendChild(cardHeader);
 
@@ -1127,7 +1130,7 @@ Kamil
  blocks.appendChild(mailSection);
  }
 
- // === Skale oceny maila — widoczne w kroku 3 bez ponownego wyświetlania treści ===
+ // === Skale oceny maila — widoczne w części 3 z 3 bez ponownego wyświetlania treści ===
  if (substep === 2){
  const ratingSection = document.createElement("div");
  ratingSection.className = "section-rating";
@@ -1263,7 +1266,7 @@ Kamil
  }
 
  /* =============================================================
- KROK 7 — DOŚWIADCZENIE Z AI (pytania, skale i obowiązkowość bez zmian)
+ KROK 5 — DOŚWIADCZENIE Z AI (pytania, skale i obowiązkowość bez zmian)
  ============================================================= */
  function renderAiExperience(root){
  const card = document.createElement("section");
@@ -1356,21 +1359,22 @@ Kamil
  }
 
  /* =============================================================
- KROK 8 — OSTATNIE PYTANIE (perspektywa przełożonego, opcjonalne)
+ KROK 6 — OSTATNIE PYTANIE (perspektywa przełożonego, 1 wylosowany mail)
  ============================================================= */
  function renderRejectQuestion(root){
+ const assignedMail = state.emails[0];
  const card = document.createElement("section");
  card.className = "card";
  card.innerHTML = `
  <div class="card-h"><strong>Ostatnie pytanie</strong><span class="step-info">Krok ${state.screen + 1} z ${totalActiveSteps()}</span></div>
  <div class="card-b">
  <h2>Ostatnie pytanie</h2>
- <label style="margin-top:6px">Postaw się teraz na miejscu przełożonego. Którego z tych e-maili nie wysłał(a)byś do swojego pracownika?</label>
+ <label style="margin-top:6px">Postaw się teraz na miejscu przełożonego. Czy wysłał(a)byś ten e-mail do swojego pracownika?</label>
  <div class="choices" id="rejectChoices"></div>
  <div id="clearRejectWrap" style="margin-top:8px; display:none">
  <button type="button" class="btn" id="btnClearReject" style="padding:7px 12px; font-size:13px">Wyczyść wybór (pomiń pytanie)</button>
  </div>
- <p class="field-hint">Możesz pominąć to pytanie i przejść dalej. Poniżej możesz podejrzeć treść wszystkich trzech wiadomości.</p>
+ <p class="field-hint">Możesz pominąć to pytanie i przejść dalej. W razie potrzeby poniżej możesz podejrzeć treść ocenianej wiadomości.</p>
 
  <div class="previews" id="emailPreviews"></div>
  <div id="errBox" class="err-msg"></div>
@@ -1379,8 +1383,8 @@ Kamil
  root.appendChild(card);
 
  const options = [
- ...state.emails.map(m => ({ v: m.id, l: `E-mail ${m.position}` })),
- { v: "none", l: "Nie odrzucił(a)bym żadnego" }
+ { v: "none", l: "Tak, wysłał(a)bym ten e-mail" },
+ { v: assignedMail.id, l: "Nie, nie wysłał(a)bym tego e-maila" }
  ];
  const choicesEl = card.querySelector("#rejectChoices");
  const clearWrap = card.querySelector("#clearRejectWrap");
@@ -1389,7 +1393,7 @@ Kamil
  };
 
  buildRadioGroup(choicesEl, "rejectedEmail", options, state.rejectedEmailId, v => {
- state.rejectedEmailId = v; // stałe ID maila ("mail_01".."mail_03") lub "none"
+ state.rejectedEmailId = v; // "none" = wysłał(a)bym, stałe ID maila ("mail_01".."mail_03") = nie wysłał(a)bym / odrzucam
  updateClearVisibility();
  saveState();
  });
@@ -1404,18 +1408,16 @@ Kamil
  });
 
  const previewsEl = card.querySelector("#emailPreviews");
- state.emails.forEach(m => {
  const det = document.createElement("details");
  det.className = "preview-item";
  det.innerHTML = `
- <summary>Podgląd: E-mail ${m.position}</summary>
+ <summary>Podgląd ocenianej wiadomości</summary>
  <div class="preview-body">
- <p class="email-subject">Temat: <b>${escapeHtml(m.subject)}</b></p>
- <div class="email readonly">${escapeHtml(m.body)}</div>
+ <p class="email-subject">Temat: <b>${escapeHtml(assignedMail.subject)}</b></p>
+ <div class="email readonly">${escapeHtml(assignedMail.body)}</div>
  </div>
  `;
  previewsEl.appendChild(det);
- });
 
  root.appendChild(nav({
  onBack: back,
